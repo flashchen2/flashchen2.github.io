@@ -25,7 +25,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/auto_test_pic/1.jpg">
 <meta property="article:published_time" content="2026-12-03T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-04T07:57:58.906Z">
+<meta property="article:modified_time" content="2026-12-08T12:06:01.494Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="杂谈">
 <meta property="article:tag" content="办公软件">
@@ -225,7 +225,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4.7k 字
+          3.2k 字
         
       </span>
     
@@ -236,7 +236,7 @@
         
         
         
-          40 分钟
+          27 分钟
         
       </span>
     
@@ -438,11 +438,11 @@
 </thead>
 <tbody><tr>
 <td>试点FT</td>
-<td>5 个（外-智投、内-磁力金牛、联盟广告等）</td>
+<td>5 个</td>
 </tr>
 <tr>
 <td>需求知识生产率</td>
-<td>42 &#x2F; 106 &#x3D; 42.5% (<a target="_blank" rel="noopener" href="https://kwaibi.corp.kuaishou.com/pc/dashboard/preview?dashboardId=2165942&sheetId=383473">SDD工具使用看板</a>)</td>
+<td>42 &#x2F; 106 &#x3D; 42.5%</td>
 </tr>
 <tr>
 <td>接口用例 知识赋能率</td>
@@ -450,7 +450,7 @@
 </tr>
 <tr>
 <td>知识提取耗时</td>
-<td>&lt;20min (<a target="_blank" rel="noopener" href="https://docs.corp.kuaishou.com/d/home/fcAD87dAnzhZ7QRvmIRWG3F8K">知识链路分模块耗时拆解</a>)</td>
+<td>&lt;20min</td>
 </tr>
 </tbody></table>
 <h3 id="3-3-用例分析生成层-——-系统生成什么"><a href="#3-3-用例分析生成层-——-系统生成什么" class="headerlink" title="3.3 用例分析生成层 —— 系统生成什么"></a>3.3 用例分析生成层 —— 系统生成什么</h3><h4 id="3-3-1-实现方案—-产出可评审且高可执行性用例"><a href="#3-3-1-实现方案—-产出可评审且高可执行性用例" class="headerlink" title="3.3.1 实现方案—-产出可评审且高可执行性用例"></a><strong>3.3.1 实现方案—-产出可评审且高可执行性用例</strong></h4><ul>
@@ -547,138 +547,7 @@
 
 
 
-<h4 id="3-6-2-模型评测"><a href="#3-6-2-模型评测" class="headerlink" title="3.6.2 模型评测"></a>3.6.2 模型评测</h4><p><strong>做什么：</strong> 以 TeamID 为入口，全自动完成「用例生成 → Ktest 平台维护 → DryRun 执行 → 结果清洗打标」的端到端评测闭环，让每个增量需求的智能问答质量可量化、可追溯。</p>
-<h2 id="四、后续规划"><a href="#四、后续规划" class="headerlink" title="四、后续规划"></a>四、后续规划</h2><table>
-<thead>
-<tr>
-<th>优先级</th>
-<th>当前缺口 &#x2F; 问题</th>
-<th>要做的事</th>
-<th>预期收益</th>
-<th>时间</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>P0</strong></td>
-<td>知识生成、用例生成、代码生成三个环节模型推理偏差，脚本通过率仅 18%</td>
-<td><strong>【通用扩展】</strong>目标：5 个 FT 试点端到端评测<em>（其中 2 个 FT 用例生成走自研内部骨架，其余 follow 当前外循环整套）</em>；事项：逐节点拆分能力；单项推理稳定性提升；打点plugin；漏斗看板效果数据等</td>
-<td>智能测试驱动；建立可量化评测基线，知识&#x2F;用例&#x2F;代码生成准确率可度量</td>
-<td>10月底</td>
-</tr>
-<tr>
-<td><strong>P0</strong></td>
-<td>存量回归用例未纳入智能链路：视角1 存量 P0 用例缺乏自动化绑定归档能力视角2 增量需求历史影响面回归未打通，全靠人工</td>
-<td><strong>【通用扩展】</strong>批量生成存量核心接口回归用例与KAT脚本；平台级用例与KAT脚本绑定关系；与迭代库用例合并绑定（幂等去重）；KAT 脚本驱动绑定 <em>(视角1部分依赖平台基建，doing)等</em></td>
-<td>【智能测试占比】新需求进来时用例集 &#x3D; 新增迭代用例 + 存量影响面评估回归自动关联</td>
-<td>10月底</td>
-</tr>
-<tr>
-<td><strong>P0</strong></td>
-<td>数据构造仅覆盖素材级物料级构造是业务更重的诉求点，当前未打通</td>
-<td><strong>【业务特性内】</strong>物料级构造能力建设能力；与大组整体物料构造事项串联调度串联</td>
-<td>【脚本执行通过率】脚本干预率降低业务侧物料级自助构造能力；减少人工数据准备耗时</td>
-<td>10月底</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><strong>P1</strong></td>
-<td>执行流量级真实轨迹缺失：基于研发自测&#x2F;qa测试结果收集执行Trace数据上报</td>
-<td><strong>【通用扩展】</strong>需求级改动影响辐射到Trace数据收集Trace链路级分析反哺前述流程机制【【幂等】</td>
-<td>【智能测试占比】新需求进来时用例集 &#x3D; 新增迭代用例 + 存量影响面评估回归自动关联</td>
-<td></td>
-</tr>
-<tr>
-<td><strong>P1</strong></td>
-<td>智能测试与线下 Autofix 割裂，线上异常路径无法自动转化为回归用例</td>
-<td>Autofix 异常路径 → 自动生成回归用例 → 入库执行</td>
-<td>缺陷驱动用例自动补充，线上问题形成测试闭环</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>P1</strong></td>
-<td>代码覆盖率数据未接入，覆盖盲区不可见，资金链路等高风险路径缺乏主动覆盖</td>
-<td>覆盖率诊断接入；未覆盖分支触发用例补充生成</td>
-<td>高风险路径主动发现，用例覆盖从被动到主动</td>
-<td>—</td>
-</tr>
-<tr>
-<td><strong>P2</strong></td>
-<td>执行结果停在报告，失败原因无法反哺知识图谱，系统无自我迭代能力</td>
-<td>高质量用例 → 知识沉淀；失败原因 → 反查图谱缺失触发更新；覆盖率盲区 → 影响面分析参考</td>
-<td>每次执行都是一次知识校验，系统越跑越准</td>
-<td>—</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td><strong>P0 🆕</strong></td>
-<td><strong>UI 级自动驱动执行全流程尚未实现</strong> <strong>@郝跃莹</strong><strong>@张博涵</strong></td>
-<td><strong>UI 级自动驱动全流程 Demo 版</strong></td>
-<td><strong>端到端 UI + 服务端联动执行</strong></td>
-<td><strong>10月底出 Demo</strong></td>
-</tr>
-</tbody></table>
-<p>其他<strong>、调研</strong>内部其他<strong>层：我们看了什么、学到了什么</strong></p>
-<ul>
-<li>生服：<ul>
-<li>核心产出是<strong>用例知识工程</strong>， 用于KCase AI用例生成，效果指标是<strong>AI生成用例的指标提升，</strong> 但这个指标的提升不能完全说明是知识工程的作用，当前也不是商业化的问题卡点； 另一方面看生服的业务形态比较统一， 用例目录结构 相对清晰，在商业化的使用过程中效果并没有体现</li>
-</ul>
-</li>
-<li>主站：<ul>
-<li>形式：主站棱镜的本质是一套以 Agent 自主执行为核心的智能测试链路——研发提交需求或代码变更后，Agent 自动完成影响面分析、用例生成、数据构造、接口执行和问题定位，测试过程中的 Trace、纠偏记录修正</li>
-<li>区别点：<ul>
-<li>商业化和主站都基于增量需求驱动，但知识获取的取向不同——商业化更强调<strong>泛化、标准化、可复用</strong>的知识能力沉淀，主站则更倾向于实时 LLM 推理、让模型在执行过程中动态理解上下文。两边都打通了 AI Agent 的智能测试能力，商业化以测试用例作为统一载体推进，主站侧重执行链路的贯通。真正的差距在于执行层的闭环——<strong>商业化还没有把执行结果反馈回来形成自闭环，主站这条路已经跑通了</strong></li>
-<li>所以商业化接下来两个重点：一是统一管理工具执行层，把应用层快速往前推，尽早打通执行结果的反馈闭环。二是把增量需求管控起来，让知识获取和用例生成真正跟着需求变更走；</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-<table>
-<thead>
-<tr>
-<th>部门</th>
-<th>知识库(AI)建设&#x2F;应用现状</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>海外</td>
-<td><a target="_blank" rel="noopener" href="https://docs.corp.kuaishou.com/d/home/fcADm9-XBNJFuu1VHEKZF00M7">KATFlow服务端智能测试-全流程实践记录 20260709</a></td>
-</tr>
-<tr>
-<td>主站</td>
-<td>主站技术部围绕服务端测试场景，构建了一套以 LLM 为核心驱动的智能测试 Agent——棱镜（Vibe Testing）。棱镜的定义不是”测试问答助手”，而是承担<strong>一段完整的质量工作</strong>：推动在真实业务上下文的操作能力，产出袖可复核，预期上达成自主可进化围绕一个明确的测试目标，主动收集上下文，判断影响范围，设计验证方案，准备测试数据，调用工具完成执行，结合运行时证据分析结果，并将用例、缺陷和测试结论沉淀下来<img src="https://docs.corp.kuaishou.com/image/api/external/load/out?code=fcABsNJDrzJ5i4hY3QLB5qyaR:-2803520952344483082fcAAM3cyc4MBEIGG-EqqrS_Hj:1796116854737" srcset="/img/loading.gif" lazyload alt="img">前已在 60+ 需求、8 个业务线中落地验证，Arthas JVM 路径的接口执行成功率达到 80%～90%，具备了从「人工驱动测试」向「Agent 自主完成测试」迁移的基础能力<img src="https://docs.corp.kuaishou.com/image/api/external/load/out?code=fcABsNJDrzJ5i4hY3QLB5qyaR:-4011946926271724759fcAAM3cyc4MBEIGG-EqqrS_Hj:1796116854737" srcset="/img/loading.gif" lazyload alt="img"></td>
-</tr>
-<tr>
-<td>生服</td>
-<td>实现大图：<img src="https://docs.corp.kuaishou.com/image/api/external/load/out?code=fcABsNJDrzJ5i4hY3QLB5qyaR:994673304278798728fcAAM3cyc4MBEIGG-EqqrS_Hj:1796116854737" srcset="/img/loading.gif" lazyload alt="img">效果数据:<img src="https://docs.corp.kuaishou.com/image/api/external/load/out?code=fcABsNJDrzJ5i4hY3QLB5qyaR:3421863002675157925fcAAM3cyc4MBEIGG-EqqrS_Hj:1796116854737" srcset="/img/loading.gif" lazyload alt="img"></td>
-</tr>
-</tbody></table>
+<h4 id="3-6-2-模型评测"><a href="#3-6-2-模型评测" class="headerlink" title="3.6.2 模型评测"></a>3.6.2 模型评测</h4><p><strong>做什么：</strong> 以 TeamID 为入口，全自动完成「用例生成 → Ktest 平台维护 → DryRun 执行 → 结果清洗打标」的端到端评测闭环，让每个增量需求的智能问答质量可量化、可追溯</p>
 
                 
               </div>
