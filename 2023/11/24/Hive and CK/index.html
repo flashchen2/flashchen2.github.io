@@ -25,7 +25,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/hive_and_ck_pic/1.png">
 <meta property="article:published_time" content="2023-11-24T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-05-13T08:40:09.751Z">
+<meta property="article:modified_time" content="2026-11-30T06:36:42.705Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="大数据">
 <meta name="twitter:card" content="summary_large_image">
@@ -224,7 +224,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          490 字
+          587 字
         
       </span>
     
@@ -311,7 +311,7 @@
 </ol>
 </li>
 </ol>
-<h1 id="二、ClickHouse"><a href="#二、ClickHouse" class="headerlink" title="二、ClickHouse"></a>二、ClickHouse</h1><h2 id="1-列式存储"><a href="#1-列式存储" class="headerlink" title="1.列式存储"></a>1.列式存储</h2><ol>
+<h1 id="三、ClickHouse"><a href="#三、ClickHouse" class="headerlink" title="三、ClickHouse"></a>三、ClickHouse</h1><h2 id="1-列式存储"><a href="#1-列式存储" class="headerlink" title="1.列式存储"></a>1.列式存储</h2><ol>
 <li>因为大部分的Hive、CK数据都是一张大宽表，所以更适用于列式存储的方式</li>
 <li>优点<ol>
 <li>不用读取整行数据，来进行计数、求和等统计操作</li>
@@ -334,8 +334,15 @@
 </div>
 
 
-
-<h1 id="三、适用场景"><a href="#三、适用场景" class="headerlink" title="三、适用场景"></a>三、适用场景</h1><p>个人理解，先通过hive表进行数据聚合清洗等操作，最后将其转为CK表，可以进行快速查询</p>
+<h1 id="四、HDFS"><a href="#四、HDFS" class="headerlink" title="四、HDFS"></a>四、HDFS</h1><ol>
+<li>HDFS 可以存任何类型的文件，包括 Excel、Word、图片，但它最常存的是供程序批量处理的数据文件</li>
+<li>HDFS 只关心文件、数据块和副本，不理解“订单”“金额”等业务含义，不支持sql等语句</li>
+</ol>
+<h1 id="五、blobstore"><a href="#五、blobstore" class="headerlink" title="五、blobstore"></a>五、blobstore</h1><ol>
+<li>通过一个 Key 存取一个对象，也常用于存储文件、图片等大内存数据</li>
+<li>不支持sql等语句</li>
+</ol>
+<h1 id="六、适用场景"><a href="#六、适用场景" class="headerlink" title="六、适用场景"></a>六、适用场景</h1><p>个人理解，先通过hive表进行数据聚合清洗等操作，最后将其转为CK表，可以进行快速查询</p>
 <table>
 <thead>
 <tr>
@@ -346,7 +353,7 @@
 </thead>
 <tbody><tr>
 <td>数据延迟要求</td>
-<td>秒级响应</td>
+<td><mark>秒级响应</mark></td>
 <td>小时&#x2F;天级延迟可接受</td>
 </tr>
 <tr>
@@ -357,7 +364,7 @@
 <tr>
 <td>查询复杂度</td>
 <td>简单聚合、过滤</td>
-<td>多表JOIN&#x2F;UDF复杂逻辑</td>
+<td><mark>多表JOIN等复杂逻辑</mark></td>
 </tr>
 </tbody></table>
 
@@ -450,9 +457,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2023/11/26/Css/" title="Css">
+                      <a href="/2023/11/24/Html/" title="Html">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">Css</span>
+                        <span class="hidden-mobile">Html</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     
@@ -460,8 +467,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2023/11/24/Html/" title="Html">
-                        <span class="hidden-mobile">Html</span>
+                      <a href="/2023/11/23/ECharts/" title="ECharts">
+                        <span class="hidden-mobile">ECharts</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

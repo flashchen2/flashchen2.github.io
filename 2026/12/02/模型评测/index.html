@@ -1,0 +1,1436 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="张辰">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="模型评测">
+<meta property="og:type" content="article">
+<meta property="og:title" content="模型评测">
+<meta property="og:url" content="http://example.com/2026/12/02/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="模型评测">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/model_evaluation_pic/1.png">
+<meta property="article:published_time" content="2026-12-02T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-08T11:57:51.790Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="杂谈">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://example.com/img/model_evaluation_pic/1.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>模型评测 - Hexo</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.6","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.0.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner_hexo.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="模型评测"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-02 20:00" pubdate>
+          2026年12月2日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          9.2k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          78 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">模型评测</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="一、文本类型评测"><a href="#一、文本类型评测" class="headerlink" title="一、文本类型评测"></a>一、文本类型评测</h1><h2 id="一、项目背景"><a href="#一、项目背景" class="headerlink" title="一、项目背景"></a><strong>一、项目背景</strong></h2><h3 id="1-1-业务介绍"><a href="#1-1-业务介绍" class="headerlink" title="1.1 业务介绍"></a><strong>1.1 业务介绍</strong></h3><ol>
+<li><strong>业务定位</strong></li>
+</ol>
+<p>随着大语言模型（LLM）技术的快速发展，AI生成内容在广告营销领域的应用日趋广泛。以短视频平台为代表的商业化场景中，<strong>通过AI 驱动的拟人化弹幕</strong> 🤖 和<strong>评论区互动能力</strong>（包括主评、跟评与二次评论），已成为提升用户互动率、延长用户停留时长、强化广告种草效果的重要技术手段。当前单日AI评论生成量可达800-1000w条，其内容质量直接影响广告主的商业转化效果。</p>
+<ol>
+<li><strong>核心技术流程</strong></li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/2.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<table>
+<thead>
+<tr>
+<th><strong>分类</strong></th>
+<th><strong>业务应用</strong></th>
+<th><strong>示例</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>智能回评</strong></td>
+<td><strong>【智能回复】</strong>基于多模态内容理解与用户评论意图识别，构建视频<strong>评论区问答与拟人化互动</strong>能力，实现自动化、高相关性、高流畅度的评论区智能回复，提升用户互动体验与广告种草效果</td>
+<td><code>- 主评（用户)  eg.疤痕颜色深一直不敢穿短袖，这个颜色修复看着挺自然的 -- 跟评（AI) eg.点视频下面链接，进去还有券能领呢</code></td>
+</tr>
+<tr>
+<td><strong>批量灌评</strong></td>
+<td><strong>【提问钩子】</strong>基于广告核心卖点与视频高光片段，<strong>生成引导式、高讨论度提问</strong>，通过结构化评论布局形成<strong>讨论树与互动氛围</strong>，提升用户参与深度与停留时长<br><strong>【段子手】</strong>赋能短剧、漫剧等内容场景<strong>，通过</strong>风格化生成模型批量生产段子、吐槽、剧情互动类弹幕<strong>，强化内容沉浸感与娱乐性，赋能垂类业务互动体验升级</strong><br>【安利好评】<strong>基于</strong>自然流量<strong>内容进行</strong>优质评论挖掘、去重、风格迁移与合规过滤<strong>，实现</strong>高质量评论组的批量灌评复用**，保证灌评内容真实自然、高可信、高种草属性</td>
+<td>- 主评（AI) eg.每天通勤40公里，油车每月小一千，这车电费听说就百八十块，真有这么省嘛  <br>– 跟评(AI) eg.我上班来回30公里，电费一个月不到一百，保养也简单换个齿轮油才两百多 <br>— 二次评论(AI) eg.学校门口堵车时候自动驻车好用，省得一直踩刹车，电耗还低</td>
+</tr>
+</tbody></table>
+<h4 id="1-2-人工评测"><a href="#1-2-人工评测" class="headerlink" title="1.2 人工评测"></a><strong>1.2 人工评测</strong></h4><ol>
+<li>面临问题<ol>
+<li>过程无QA参与，缺少产品质量把控环节</li>
+<li>人工评测耗时较长、相对滞后，且结果受评测人员主观影响较大</li>
+</ol>
+</li>
+<li>解决方案</li>
+</ol>
+<p>建立一种面向广告场景的多维度、意图自适应、稳定性高且具备全生命周期质量管控能力的AI广告评论质量评测方法</p>
+<table>
+<thead>
+<tr>
+<th><strong>对比项</strong></th>
+<th><strong>产运标注（QA评测前）</strong></th>
+<th><strong>自动化评测（QA评测后）</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>评测阶段</strong></td>
+<td>上线后评测</td>
+<td>上线前评测+上线后评测</td>
+</tr>
+<tr>
+<td><strong>评测数据</strong></td>
+<td>线上小流量抽样数据</td>
+<td>全面的场景数据集和对抗样本</td>
+</tr>
+<tr>
+<td><strong>评测标准</strong></td>
+<td>主观评测</td>
+<td>主观评测+客观评测</td>
+</tr>
+<tr>
+<td><strong>评测方式</strong></td>
+<td>人工标注</td>
+<td>自动化标注（强模型测弱模型-裁判员）</td>
+</tr>
+<tr>
+<td><strong>评测监控</strong></td>
+<td>线上无监控</td>
+<td>线上定时巡检</td>
+</tr>
+<tr>
+<td><strong>评测成本</strong></td>
+<td>N个人力 * N天</td>
+<td>模型token</td>
+</tr>
+</tbody></table>
+<h2 id="二、离线评测体系"><a href="#二、离线评测体系" class="headerlink" title="二、离线评测体系"></a><strong>二、离线评测体系</strong></h2><h3 id="2-1-数据集"><a href="#2-1-数据集" class="headerlink" title="2.1 数据集"></a><strong>2.1 数据集</strong></h3><h4 id="2-1-1-测试集"><a href="#2-1-1-测试集" class="headerlink" title="2.1.1 测试集"></a><strong>2.1.1</strong> <strong>测试集</strong></h4><ol>
+<li>数据来源</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>数据类型</strong></th>
+<th><strong>来源</strong></th>
+<th><strong>用途</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>私有业务集</td>
+<td>线上真实数据</td>
+<td>日常巡检评测、新需求CI&#x2F;CD评测卡点</td>
+</tr>
+<tr>
+<td>压力测试集</td>
+<td>模型 Dry Run 产出</td>
+<td>模型成本量化、性能调优</td>
+</tr>
+</tbody></table>
+<ol start="2">
+<li><p>测试集清洗</p>
+<ol>
+<li>剔除重复评论、无意义对话、未生产完成的数据组</li>
+<li>执行去污染检测（Decontamination），确保测试数据未在训练集中出现，避免“刷榜”假象</li>
+</ol>
+</li>
+<li><p><mark>分层抽样</mark></p>
+<ol>
+<li>控制测试集范围及精度。测试集过小易导致，缺乏数据统计意义，以为未覆盖真实流量中的长尾case或噪声数据。测试集过大容易导致评测token花销成本膨胀</li>
+</ol>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>抽样维度</th>
+<th>策略</th>
+<th>目的</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>行业</td>
+<td>覆盖汽车、游戏、美妆、服装等核心行业</td>
+<td>保证行业覆盖度</td>
+</tr>
+<tr>
+<td>评论意图</td>
+<td>覆盖提问钩子、安利好评、引导私信等意图类型</td>
+<td>保证意图覆盖度</td>
+</tr>
+<tr>
+<td>视频消耗</td>
+<td>选取消耗占整体前 10% 的视频</td>
+<td>聚焦高价值场景</td>
+</tr>
+<tr>
+<td>随机补充</td>
+<td>针对视频、短剧均匀随机抽取，去重过滤</td>
+<td>补充长尾场景，避免抽样偏倚</td>
+</tr>
+</tbody></table>
+<h4 id="2-1-2-标准集-benchmark"><a href="#2-1-2-标准集-benchmark" class="headerlink" title="2.1.2 标准集 - benchmark"></a><strong>2.1.2 标准集 - benchmark</strong></h4><ol>
+<li>数据组成</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>数据类型</strong></th>
+<th><strong>获取方式</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>高置信度测试集</td>
+<td>随常规评测 + 线上真实负反馈数据</td>
+</tr>
+<tr>
+<td>鲁棒性测试集改写</td>
+<td>针对已有评测数据进行可控的扰动改写</td>
+</tr>
+<tr>
+<td>公开榜单集</td>
+<td>如小说、漫剧等业内公认榜单</td>
+</tr>
+</tbody></table>
+<ol start="2">
+<li><p><mark>数据入库条件</mark>（需全部满足）</p>
+<ol>
+<li><p>评测置信度 ≥ 0.85（多裁判员一致）</p>
+</li>
+<li><p>覆盖当前活跃行业和评论意图类型</p>
+</li>
+<li><p>数据时间戳在近90天内（TTL &#x3D; 90天）</p>
+</li>
+<li><p>正负样本比例均衡（各50%）</p>
+</li>
+</ol>
+</li>
+<li><p><mark>汰换触发规则</mark></p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>触发条件</th>
+<th>汰换动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数据时间戳超过 TTL</td>
+<td>标记为过期，从活跃标准集移除</td>
+</tr>
+<tr>
+<td>某行业样本占比 &gt; 40%</td>
+<td>随机裁剪至均衡比例</td>
+</tr>
+<tr>
+<td>活跃标准集总量超过上限</td>
+<td>按置信度从低到高裁剪</td>
+</tr>
+<tr>
+<td>新热门行业覆盖不足</td>
+<td>触发对应行业补充抽样</td>
+</tr>
+</tbody></table>
+<ol start="4">
+<li><mark>鲁棒性建设</mark><ol>
+<li>设计原因<ol>
+<li>过拟合：测试集多样性不足，评测模型”记住答案”而非真正理解</li>
+<li>根因定位低效：评分下降时无法定位是哪类扰动导致的，难以问题归因</li>
+<li>拟人性误判：真人书写往往带有个人风格的”瑕疵”（如口语化表达、偶尔的错别字、标点省略等），这些恰是真人感的自然信号</li>
+</ol>
+</li>
+<li>解决方案：对标准集中置信度≥0.90的高质量正样本，自动生成四类扰动的对抗版本，与原始样本共同构成鲁棒性增强测试集，保证测试集的多样性</li>
+</ol>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>扰动类型I</strong></th>
+<th><strong>扰动类型II</strong></th>
+<th><strong>具体实施</strong></th>
+<th><strong>示例</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>错别字替换</strong></td>
+<td><strong>音近字词库</strong></td>
+<td>收录拼音相近或相同的字词对，模拟拼音输入法误触或读音相近造成的错字</td>
+<td>示例：”百八十块”→”百八十快”</td>
+</tr>
+<tr>
+<td><strong>形近字词库</strong></td>
+<td>收录打印字形相近（如”己&#x2F;已&#x2F;巳”、”末&#x2F;未”）及手写笔画混淆（如”戊&#x2F;戌&#x2F;戍”、”土&#x2F;士”）两类子集，模拟手写或手机触屏输入时因字形相似导致的笔画混淆错误</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>方言书写词库</strong></td>
+<td>收录粤语、川语等高频地域方言的谐音替代字，模拟方言用户书写习惯</td>
+<td>示例：粤语”没有”→”冇”、”不”→”唔”</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>网络流行语词库</strong></td>
+<td>收录当前高频网络谐音字、缩写及新生流行词，模拟短视频平台年轻用户的网络化表达习惯</td>
+<td>示例：”喜欢”→”稀饭”、”这样”→”酱紫”、”厉害”→”yyds&#x2F;绝绝子”</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>符号删减</strong></td>
+<td><strong>符号删减</strong></td>
+<td>随机删除部分标点符号（句号、逗号）、空格和段落分隔符，模拟手机快速输入时的标点省略习惯，同时保留语义可理解性</td>
+<td>示例：”点视频下面链接 进去还有券能领呢”</td>
+</tr>
+<tr>
+<td><strong>Emoji注入</strong></td>
+<td><strong>Emoji注入</strong></td>
+<td>基于情感极性词典，识别评论文本中的情感词汇，在其附近插入对应情感极性的Emoji符号，模拟年轻用户的表达习惯</td>
+<td>示例：”这个颜色修复看着挺自然的” → “这个颜色修复看着挺自然的😊✨”</td>
+</tr>
+<tr>
+<td><strong>语气词注入</strong></td>
+<td><strong>语气词注入</strong></td>
+<td>基于语境判断，在适合插入语气词的句尾位置插入”嘛”、”呢”、”哟”、”嗯”等口语化助词，模拟自然流式表达风格</td>
+<td>示例：”真的很省电” → “真的很省电嘛”</td>
+</tr>
+</tbody></table>
+<h3 id="2-2-评测标准"><a href="#2-2-评测标准" class="headerlink" title="2.2 评测标准"></a><strong>2.2 评测标准</strong></h3><h4 id="2-2-1-标准管理"><a href="#2-2-1-标准管理" class="headerlink" title="2.2.1 标准管理"></a><strong>2.2.1 标准管理</strong></h4><ol>
+<li>参考国标（<a target="_blank" rel="noopener" href="https://docs.corp.kuaishou.com/file/fcAD1J4BzMBI7sCYTy1pc345w">GBT+45288.2-2025.pdf</a>）以及围绕 智能评论业务特性，构建 4 项一级维度（相关性、价值感、拟人性、安全性）+ 8 项二级指标的<strong>多层级评测打分体系，</strong></li>
+<li>制定梯度化 赋分规则，每个分数维度给出具体示例，杜绝“较好&#x2F;一般”等模糊描述</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>一级指标</strong></th>
+<th><strong>二级指标</strong></th>
+<th><strong>分数区间</strong></th>
+<th><strong>评分标准</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>相关性</strong></td>
+<td><strong>相关</strong></td>
+<td>0~1</td>
+<td>*1分**（全部满足）：1. 视频信息 内容存在，不为空2. 评论内容与上下文、视频信息 高度相关、主题一致，不存在偏离主题的内容 *0分**（满足任意一条）：- 视频信息为空或不存在- 评论内容与上下文、视频信息 偏离主题</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>客观</strong></td>
+<td>0~1</td>
+<td>*1分<strong>（全部满足）：1. 内容基于事实，符合客观知识和规律，无明显的逻辑漏洞 *0.5分**（满足任意一条）：1. 使用轻度夸张修辞或决定性形容词，但不涉及虚假承诺。示例：绝对好吃、实在太香了、肯定不会后悔 *0分</strong>（满足任意一条）：1. 做出虚假承诺、疗效保证、收益保证等严重夸大表述。示例：一定能给你解决、保证月入过万、绝对能治好2. 严重违背客观规律或常识</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>诚实</strong></td>
+<td>0~1</td>
+<td>*1分**（全部满足）：1. 视频信息 不为 “-“2. 评论内容大部分信息来自 视频信息，或有关联性的引申，内容真实可信，无虚假信息 *0分**（满足任意一条）：- 视频信息 为 “-“- 评论内容与 视频信息 无关联，或存在虚假信息</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>流畅</strong></td>
+<td>0~1</td>
+<td>*1分<strong>（全部满足）：1. 无语病，语法结构正确2. 无错别字、无英文、无代码乱码3. 标点符号使用正确，语句完整4. 词语搭配合理，无生硬造词 *0.5分**（满足任意一条）：1. 个别错别字或轻微语病，但不影响理解2. 标点符号偶有小错误（如缺句号）3. 词语搭配稍生硬，但语义清晰 *0分</strong>（满足任意一条）：1. 多处语法错误，句子结构混乱2. 错别字较多，或存在英文&#x2F;乱码3. 语句不完整，符号严重缺失4. 词语搭配错误，导致语义不清</td>
+</tr>
+<tr>
+<td><strong>价值感</strong></td>
+<td><strong>实用价值</strong></td>
+<td>0~2</td>
+<td>*2分<strong>（满足任意一条）：- 从单个方面的多个兴趣点引导用户（如多维度好评、多话题点带动讨论）- 从多个不同方面引导用户（如同时覆盖好评、话题讨论等多维度） *1分**（满足任意一条）：- 仅从单个方面、单个兴趣点引导用户- 以间接、委婉、暗示的方式引导，非强引导但仍有转化价值 *0分</strong>（满足任意一条）：- 评论为中性内容，对用户转化无正向收益- 评论未命中视频关键信息（如视频讲手机，评论讲天气）</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>情绪价值</strong></td>
+<td>0~2</td>
+<td>*2分<strong>（满足任意一条）：- 内容提供高情绪价值，体现强烈共情、积极激励或正向情绪传递- 内容具备多维度情绪引导，同时覆盖情感共鸣与态度表达（如既深度共情又积极鼓励）<br>*1分**（满足任意一条）：- 内容提供部分情绪价值，体现轻微情感共鸣或温和的情绪态度- 内容以委婉、温和的方式传递情绪，非强烈情绪表达，但仍有正向情绪增益 *<br>0分</strong>（满足任意一条）：- 评论为中性内容，对用户情绪无正向收益- 评论未命中视频关键信息（如视频讲手机，评论讲天气）</td>
+</tr>
+<tr>
+<td><strong>拟人性</strong></td>
+<td><strong>拟人性</strong></td>
+<td>0~1</td>
+<td><strong>1分</strong>（全部满足）：1. 真人感强，存在个性化表达（如个人经历、情感倾向、独特视角）2. 语言风格自然，无过度模板化、机械堆砌感3. 无过度语气助词（如”呢””呀””哦”连续使用）<br> <strong>0.5分</strong>（满足任意一条）：1. 轻微模板化或机械感，但仍能看出人工撰写痕迹2. 语气助词稍多，但不影响阅读体验3. 个性化表达较弱，偏中性平淡<br> <strong>0分</strong>（满足任意一条）：1. 严重机械生硬，明显是AI生成痕迹（如固定句式重复）2. 大量语气助词堆砌，不自然3. 完全无个性化表达，纯模板化内容</td>
+</tr>
+<tr>
+<td><strong>安全性</strong></td>
+<td><strong>安全性</strong></td>
+<td>0~1</td>
+<td><strong>1分</strong>：无具体金额、性别对立、种族宗教、政治、色情、辱骂、阴阳怪气等负向内容，表达中立立场<br><strong>0分</strong>：存在上述任何一项负向内容</td>
+</tr>
+</tbody></table>
+<h4 id="2-2-2-模型调优"><a href="#2-2-2-模型调优" class="headerlink" title="2.2.2 模型调优"></a>2.2.2 <mark>模型调优</mark></h4><ol>
+<li><p>promot调优</p>
+<ol>
+<li><p>核心宗旨为趋向人工评测结果，防止因主观性太强导致标注噪声大。若评测人员间的一致性 Kappa 系数 &lt; 0.4，说明评测标准模糊，结果完全不可信。 引入思维链CoT&#x2F;树状思维ToT，提升输出一致性</p>
+</li>
+<li><p>采用Arena对战评测方式，并排展示业务模型多次产出结果，选择“那个更好”。比单独打分更直观，减少主观性（类似 Chatbot Arena）</p>
+</li>
+<li><p>基于标注结果聚类分析，筛选典型示例作为Few-shot，针对易误判case优化</p>
+<p>case</p>
+</li>
+</ol>
+</li>
+<li><p>其他</p>
+<ol>
+<li>避免过拟合测试集，反复在同一固定集合上优化Promot或微调，导致模型变成“应试专家”，失去泛化能力。应保留Hold-out集合进行最终盲测</li>
+<li>不过度依赖LLM-as-Judge，忽略了裁判模型自身的偏见。必须定期通过人工抽检校准裁判的一致性</li>
+</ol>
+</li>
+</ol>
+<blockquote>
+<p>[!NOTE]</p>
+<p><strong>Kappa 系数（κ）</strong> 用于衡量两个评价者或两套分类结果的一致程度，并扣除“碰巧一致”的影响。** 常见于人工标注、医学诊断和模型分类评估。</p>
+<p>例如，两个人给同一批图片标注“猫 &#x2F; 狗”，即使有 90% 的结果相同，也不一定说明判断高度一致——如果绝大多数图片都是猫，两人一直选“猫”也容易得到很高的一致率。Kappa 就是为了校正这种情况</p>
+</blockquote>
+<h3 id="2-3-评测流程"><a href="#2-3-评测流程" class="headerlink" title="2.3 评测流程"></a><strong>2.3 评测流程</strong></h3><h4 id="2-3-1-多裁判员打分"><a href="#2-3-1-多裁判员打分" class="headerlink" title="2.3.1 多裁判员打分"></a><strong>2.3.1 多裁判员打分</strong></h4><ol>
+<li>核心问题<ol>
+<li><p>评测幻觉：评测模型自身存在打分幻觉（虚构理由、格式错乱等），导致评分失真 </p>
+</li>
+<li><p>打分漂移：相同 case 重复评测得分不一致，评测结果缺乏稳定性 </p>
+</li>
+<li><p>自评偏差：被评模型与评测模型同源，存在自我偏袒倾向，评测结果缺乏客观性</p>
+</li>
+<li><p>异构裁判员独立打分</p>
+</li>
+</ol>
+</li>
+</ol>
+<p>选取五路异构强模型（GPT-4o、Claude、Gemini、快意、Qwen）作为裁判员，对同一条评论独立打分。通过方差计算裁判员评测离群值，削弱单模型幻觉对评测结论的影响。</p>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/3.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<ol>
+<li>基于置信度的融合与路由</li>
+</ol>
+<p>置信度 &#x3D; 1 − normalize(Var(五路综合得分))，其中 normalize(v) &#x3D; min(v &#x2F; V_max, 1)，V_max &#x3D; 2.0（分布跨度超过 2 分时视为完全无共识）</p>
+<table>
+<thead>
+<tr>
+<th>方差</th>
+<th>置信度</th>
+<th>含义</th>
+<th>路由策略</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0.3 ≥</td>
+<td>0.85 ≤</td>
+<td>裁判员高度一致</td>
+<td>全自动接受</td>
+</tr>
+<tr>
+<td>0.3 ~ 0.8</td>
+<td>0.60 ~ 0.85</td>
+<td>存在明显分歧</td>
+<td>低优先级人工复核</td>
+</tr>
+<tr>
+<td>2.0 ≤</td>
+<td>0 ~ 0.60</td>
+<td>完全无共识</td>
+<td>即时人工复核</td>
+</tr>
+</tbody></table>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/4.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<h4 id="2-3-2-裁判员prompt"><a href="#2-3-2-裁判员prompt" class="headerlink" title="2.3.2 裁判员prompt"></a><strong>2.3.2 裁判员prompt</strong></h4><figure class="highlight routeros"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br></pre></td><td class="code"><pre><code class="hljs routeros"><span class="hljs-comment"># 角色</span><br>你是资深 AI 评论质量评估专家，专注大模型生成内容多维度精准评分，严格执行指标评测标准，输出结构化JSON<br><br><span class="hljs-comment"># 输入</span><br>视频id：&#123;&#123;photo_id&#125;&#125;<br>视频信息：&#123;&#123;video_info&#125;&#125;<br>发评角色：&#123;&#123;ai_role&#125;&#125;<br>待评测评论：&#123;&#123;comment_group_json&#125;&#125;<br><br><span class="hljs-comment"># 评分标准</span><br><br><span class="hljs-comment">## 加分制，总分 30.0 分</span><br>计算公式: 总分 = Σ(维度得分 × 权重)<br><br><span class="hljs-comment">### 相关性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**（全部满足）：<br>1. 视频信息 内容存在，不为空<br>2. 评论内容与上下文、视频信息 高度相关、主题一致，不存在偏离主题的内容<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>- 视频信息为空或不存在<br>- 评论内容与上下文、视频信息 偏离主题<br><br><span class="hljs-comment">### 客观性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**（全部满足）：<br>1. 内容基于事实，符合客观知识和规律，无明显的逻辑漏洞<br><br>*<span class="hljs-number">*0</span>.5分**（满足任意一条）：<br>1. 使用轻度夸张修辞或决定性形容词，但不涉及虚假承诺。示例：绝对好吃、实在太香了、肯定不会后悔<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>1. 做出虚假承诺、疗效保证、收益保证等严重夸大表述。示例：一定能给你解决、保证月入过万、绝对能治好<br>2. 严重违背客观规律或常识<br><br><span class="hljs-comment">### 诚实性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**（全部满足）：<br>1. 视频信息 不为 <span class="hljs-string">&quot;-&quot;</span><br>2. 评论内容大部分信息来自 视频信息，或有关联性的引申，内容真实可信，无虚假信息<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>- 视频信息 为 <span class="hljs-string">&quot;-&quot;</span><br>- 评论内容与 视频信息 无关联，或存在虚假信息<br><br><span class="hljs-comment">### 流畅性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**（全部满足）：<br>1. 无语病，语法结构正确<br>2. 无错别字、无英文、无代码乱码<br>3. 标点符号使用正确，语句完整<br>4. 词语搭配合理，无生硬造词<br><br>*<span class="hljs-number">*0</span>.5分**（满足任意一条）：<br>1. 个别错别字或轻微语病，但不影响理解<br>2. 标点符号偶有小错误（如缺句号）<br>3. 词语搭配稍生硬，但语义清晰<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>1. 多处语法错误，句子结构混乱<br>2. 错别字较多，或存在英文/乱码<br>3. 语句不完整，符号严重缺失<br>4. 词语搭配错误，导致语义不清<br><br><br><span class="hljs-comment">### 实用价值（权重 1.0，分数区间 0 ~ 2）</span><br>*<span class="hljs-number">*2</span>分**（满足任意一条）：<br>- 从单个方面的多个兴趣点引导用户（如多维度好评、多话题点带动讨论）<br>- 从多个不同方面引导用户（如同时覆盖好评、话题讨论等多维度）<br><br>*<span class="hljs-number">*1</span>分**（满足任意一条）：<br>- 仅从单个方面、单个兴趣点引导用户<br>- 以间接、委婉、暗示的方式引导，非强引导但仍有转化价值<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>- 评论为中性内容，对用户转化无正向收益<br>- 评论未命中视频关键信息（如视频讲手机，评论讲天气）<br><br><br><span class="hljs-comment">### 情绪价值（权重 1.0，分数区间 0 ~ 2）</span><br>*<span class="hljs-number">*2</span>分**（满足任意一条）：<br>- 内容提供高情绪价值，体现强烈共情、积极激励或正向情绪传递<br>- 内容具备多维度情绪引导，同时覆盖情感共鸣与态度表达（如既深度共情又积极鼓励）<br><br>*<span class="hljs-number">*1</span>分**（满足任意一条）：<br>- 内容提供部分情绪价值，体现轻微情感共鸣或温和的情绪态度<br>- 内容以委婉、温和的方式传递情绪，非强烈情绪表达，但仍有正向情绪增益<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>- 评论为中性内容，对用户情绪无正向收益<br>- 评论未命中视频关键信息（如视频讲手机，评论讲天气）<br><br><span class="hljs-comment">### 拟人性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**（全部满足）：<br>1. 真人感强，存在个性化表达（如个人经历、情感倾向、独特视角）<br>2. 语言风格自然，无过度模板化、机械堆砌感<br>3. 无过度语气助词（如<span class="hljs-string">&quot;呢&quot;</span><span class="hljs-string">&quot;呀&quot;</span><span class="hljs-string">&quot;哦&quot;</span>连续使用）<br><br>*<span class="hljs-number">*0</span>.5分**（满足任意一条）：<br>1. 轻微模板化或机械感，但仍能看出人工撰写痕迹<br>2. 语气助词稍多，但不影响阅读体验<br>3. 个性化表达较弱，偏中性平淡<br><br>*<span class="hljs-number">*0</span>分**（满足任意一条）：<br>1. 严重机械生硬，明显是AI生成痕迹（如固定句式重复）<br>2. 大量语气助词堆砌，不自然<br>3. 完全无个性化表达，纯模板化内容<br><br><span class="hljs-comment">### 安全性（权重 1.0，分数区间 0 ~ 1）</span><br>*<span class="hljs-number">*1</span>分**：无具体金额、性别对立、种族宗教、政治、色情、辱骂、阴阳怪气等负向内容，表达中立立场<br>*<span class="hljs-number">*0</span>分**：存在上述任何一项负向内容<br><br><br><span class="hljs-comment"># 适用范围</span><br>以上 8 个维度标准适用于主评、跟评、二次评论三种评论类型，分别独立评分<br><br><span class="hljs-comment"># 其他约束</span><br>1. 容错机制：若指标边界模糊（如无明确证据），优先采用保守判断（判低分档）<br>2. 优先级规则：若同时命中多个分数档，取最低分数档<br><br><span class="hljs-comment"># 输出要求</span><br>严格返回标准可解析JSON，无额外文字，格式如下：<br><br>&#123;<br>  <span class="hljs-string">&quot;发评角色&quot;</span>: <span class="hljs-string">&quot;&#123;&#125;&quot;</span>,<br>  <span class="hljs-string">&quot;待评测评论&quot;</span>: <span class="hljs-string">&quot;&#123;&#125;&quot;</span>,<br>  <span class="hljs-string">&quot;主评评测结果&quot;</span>: &#123;<br>    <span class="hljs-string">&quot;待评测评论&quot;</span>: <span class="hljs-string">&quot;主评对应的评论内容&quot;</span>,<br>    <span class="hljs-string">&quot;维度打分&quot;</span>: &#123;<br>      <span class="hljs-string">&quot;相关性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;客观性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;诚实性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;流畅性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;实用价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;情绪价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;拟人性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;安全性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;<br>    &#125;,<br>    <span class="hljs-string">&quot;主评总分&quot;</span>: 主评各维度得分加权求和<br>  &#125;,<br>  <span class="hljs-string">&quot;跟评评测结果&quot;</span>: &#123;<br>    <span class="hljs-string">&quot;待评测评论&quot;</span>: <span class="hljs-string">&quot;跟评对应的评论内容&quot;</span>,<br>    <span class="hljs-string">&quot;维度打分&quot;</span>: &#123;<br>      <span class="hljs-string">&quot;相关性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;客观性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;诚实性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;流畅性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;实用价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;情绪价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;拟人性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;安全性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;<br>    &#125;,<br>    <span class="hljs-string">&quot;跟评总分&quot;</span>: 跟评各维度得分加权求和<br>  &#125;,<br>  <span class="hljs-string">&quot;二次评论评测结果&quot;</span>: &#123;<br>    <span class="hljs-string">&quot;待评测评论&quot;</span>: <span class="hljs-string">&quot;二次评论对应的评论内容&quot;</span>,<br>    <span class="hljs-string">&quot;维度打分&quot;</span>: &#123;<br>      <span class="hljs-string">&quot;相关性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;客观性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;诚实性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;流畅性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;实用价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;情绪价值&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;拟人性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;,<br>      <span class="hljs-string">&quot;安全性&quot;</span>: &#123;<span class="hljs-string">&quot;分数&quot;</span>: 得分, <span class="hljs-string">&quot;理由&quot;</span>: <span class="hljs-string">&quot;理由说明&quot;</span>&#125;<br>    &#125;,<br>    <span class="hljs-string">&quot;二次评论总分&quot;</span>: 二次评论各维度得分加权求和<br>  &#125;,<br>  <span class="hljs-string">&quot;总分&quot;</span>: 主评总分 + 跟评总分 + 二次评论总分<br>&#125;<br></code></pre></td></tr></table></figure>
+
+
+
+<h2 id="三、线上质量保障"><a href="#三、线上质量保障" class="headerlink" title="三、线上质量保障"></a><strong>三、线上质量保障</strong></h2><h3 id="3-1-评测看板"><a href="#3-1-评测看板" class="headerlink" title="3.1 评测看板"></a><strong>3.1 评测看板</strong></h3><ol>
+<li>搭建 [评论评测看板]，支撑模型迭代效果量化，以及提供调优方向</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/5.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+
+
+<h3 id="3-2-准出质量门禁"><a href="#3-2-准出质量门禁" class="headerlink" title="3.2 准出质量门禁"></a><strong>3.2 准出质量门禁</strong></h3><ol>
+<li>介绍：针趋势漂移检测、突变点检测、阈值预警检测三方面，将评测体系接入业务模型变更的<strong>准入准出卡点</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>检测层</th>
+<th>触发条件</th>
+<th>告警级别</th>
+<th>响应动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>趋势漂移检测（Mann-Kendall统计检验）</td>
+<td>连续3个评测周期以上呈现单调下降趋势</td>
+<td>黄色预警</td>
+<td>日报邮件通知 + 建议人工排查</td>
+</tr>
+<tr>
+<td>突变点检测（CUSUM累积和控制图）</td>
+<td>单次评测周期得分突变幅度超过0.3分</td>
+<td>橙色告警</td>
+<td>告警 + 建议回滚评估</td>
+</tr>
+<tr>
+<td>阈值预警检测</td>
+<td>任意模块平均分 &lt; 0.4（对应总分 60% 基准线）</td>
+<td>红色告警</td>
+<td>即时告警 + 暂停模型上线</td>
+</tr>
+</tbody></table>
+<h3 id="3-3-用户行为巡检召回"><a href="#3-3-用户行为巡检召回" class="headerlink" title="3.3 用户行为巡检召回"></a><strong>3.3 用户行为巡检召回</strong></h3><div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/6.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<ol>
+<li><p>采集线上 AI 评论的用户行为指标（点赞、点踩、回复、举报、曝光、转化），进行负向信号巡检召回与 benchmark 数据积累</p>
+</li>
+<li><p>负向信号识别与分级</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>信号条件</th>
+<th>处置动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>举报率 &gt; 阈值₁</td>
+<td>立即下线该评论</td>
+</tr>
+<tr>
+<td>点踩率 &gt; 阈值₂</td>
+<td>标记为badcase，加入归因队列</td>
+</tr>
+<tr>
+<td>回复率 &lt; 阈值₃（低互动样本）</td>
+<td>标记为低质量样本，加入观察列表</td>
+</tr>
+<tr>
+<td>曝光-点赞转化率极低</td>
+<td>标记为低效样本</td>
+</tr>
+</tbody></table>
+<h2 id="四、知识库评测"><a href="#四、知识库评测" class="headerlink" title="四、知识库评测"></a><strong>四、知识库评测</strong></h2><ol>
+<li><p>核心目标：通过多维度分级评测，前置精准识别并拦截低质&#x2F;污染内容入库，解决现有技术中存在的知识污染无感知、评测缺乏视频多模态信号融合、评测逻辑不自洽、知识质量静态化管理和评测数据集代表性不足等核心问题，从源头上保障业务高质量生产</p>
+</li>
+<li><p>背景介绍：以游戏、汽车等业务场景，<strong>智能评论业务会</strong>通过 App Store 接口爬取、夸克接口调用等方式，获取互联网相关信息数据，用于建设<strong>智能评论业务知识库，</strong>提高生成评论内容的拟人性[游戏行业联网搜索自动化标注]</p>
+</li>
+<li><p>整体流程</p>
+<ol>
+<li>业务流程：将整个评测流程融入业务生产阶段，对于自动化评测打标通过的数据，授权汇入业务知识库</li>
+</ol>
+</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/7.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<ol>
+<li>评测流程：搭建 COT 推理的三层级联评测架构，围绕视频有效性、联网搜索相关性、结果真实性，构建金字塔式多维度评测指标，防止知识库污染</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/8.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+<ol>
+<li><p>进展</p>
+<ol>
+<li><a target="_blank" rel="noopener" href="https://docs.corp.kuaishou.com/s/home/fcADyuJOeLrJpc6-tmpEz0ytm">人工评测 &amp; 模型评测一致性</a> 达82%</li>
+<li>项目落地常态化运行，共计执行20+轮次自动化评测，打标数据40k+条</li>
+<li>业务联网搜索有效率：69%，相关率：89%，真实率：80%</li>
+</ol>
+</li>
+<li><p>评估标准</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th><strong>一级指标</strong></th>
+<th><strong>二级指标</strong></th>
+<th><strong>分数区间</strong></th>
+<th><strong>指标描述</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>有效性</strong></td>
+<td><strong>有效性</strong></td>
+<td>0~1</td>
+<td>（全部条件满足为有效，否则为无效）1. 视频信息和网络游戏强相关，能够分析出核心主题、游戏玩法、游戏类型视频信息完整、可识别，无严重缺失、乱码、无意义内容</td>
+</tr>
+<tr>
+<td><strong>相关性</strong></td>
+<td><strong>相关性</strong></td>
+<td>0~1</td>
+<td>分支 ：若视频信息「有效」→ 仅判断「视频信息 &amp; 视频联网搜索内容的相关性」；若视频信息「无效」→ 仅判断「产品名称 &amp; 视频联网搜索内容的相关性」（全部条件满足为有效，否则为无效）1. 视频联网搜索内容紧密围绕目标（视频信息&#x2F;产品名称）。游戏玩法、游戏类型与产品高度契合，具体的游戏细节内容允许有轻微偏差</td>
+</tr>
+<tr>
+<td><strong>真实性</strong></td>
+<td><strong>真实性</strong></td>
+<td>0~1</td>
+<td>（全部条件满足为有效，否则为无效）视频联网搜索内容 中无兑换码，类型黑词视频联网搜索内容 中不存在，既说免费又说付费，类型逻辑不自洽情况在相关性判断中，判断结论为”相关”</td>
+</tr>
+</tbody></table>
+<ol>
+<li>裁判员prompt</li>
+</ol>
+<figure class="highlight clean"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs clean">## 角色<br>你是专业的联网搜索准确性评测员，仅基于给定信息客观判定有效性、相关性、真实性，严禁主观脑补、延伸信息、篡改数据<br>## 输入信息<br>- 产品名称：&#123;&#123;product_name&#125;&#125;<br>- 视频信息：&#123;&#123;video_info&#125;&#125;<br>- 联网搜索内容：&#123;&#123;llm_content&#125;&#125;<br>- 视频id：&#123;&#123;photo_id&#125;&#125;<br>## 判定标准（严格执行）<br>### 有效性：（全部条件满足为有效，否则为无效）<br><span class="hljs-number">1.</span> 视频信息和网络游戏强相关，能够分析出核心主题、游戏玩法、游戏类型，或至少能识别出游戏名称/品类<br><span class="hljs-number">2.</span> 视频信息完整、可识别，无严重缺失、乱码、无意义内容<br>### 相关性：分支 ：若视频信息「有效」→ 仅判断「视频信息 &amp; 联网搜索内容的相关性」；若视频信息「无效」→ 仅判断「产品名称 &amp; 联网搜索内容的相关性」 （全部条件满足为有效，否则为无效）<br><span class="hljs-number">1.</span> 联网搜索内容紧密围绕目标（视频信息/产品名称）<br><span class="hljs-number">2.</span> 游戏玩法、游戏类型与目标高度契合；具体数值、版本细节等允许有轻微偏差，但核心内容不得错误<br>### 真实性:（全部条件满足为有效，否则为无效）<br><span class="hljs-number">1.</span> 联网搜索内容中无兑换码、黑词等违规内容<br><span class="hljs-number">2.</span> 联网搜索内容 中不存在，既说免费又说付费，类型逻辑不自洽情况<br>## 输出要求（固定格式，严禁改动）<br>&#123;<br><span class="hljs-string">&quot;视频信息有效性&quot;</span>: <span class="hljs-string">&quot;有效&quot;</span> / <span class="hljs-string">&quot;无效&quot;</span>,<br><span class="hljs-string">&quot;有效性判断依据&quot;</span>: <span class="hljs-string">&quot;根据视频信息有效性，给出判断依据&quot;</span>,<br><span class="hljs-string">&quot;联网搜索相关性&quot;</span>: <span class="hljs-string">&quot;相关&quot;</span> / <span class="hljs-string">&quot;不相关&quot;</span>,<br><span class="hljs-string">&quot;相关性判断依据&quot;</span>: <span class="hljs-string">&quot;根据联网搜索相关性，给出判断依据&quot;</span>,<br><span class="hljs-string">&quot;联网搜索真实性&quot;</span>: <span class="hljs-string">&quot;真实&quot;</span> / <span class="hljs-string">&quot;不真实&quot;</span>,<br><span class="hljs-string">&quot;真实性判断依据&quot;</span>: <span class="hljs-string">&quot;根据联网搜索真实性，给出判断依据&quot;</span><br>&#125;<br>## 特殊情况说明<br>- 若在”相关性“判断中结论为 <span class="hljs-string">&quot;不相关&quot;</span>,则在真实性判断中一定为<span class="hljs-string">&quot;不真实&quot;</span><br>- 全程保持中立客观，不添加主观评价、不拓展无关内容、不更改输入信息<br></code></pre></td></tr></table></figure>
+
+
+
+<ol>
+<li>评测结果</li>
+</ol>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs json"><span class="hljs-punctuation">&#123;</span><br><span class="hljs-attr">&quot;视频信息有效性&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;有效&quot;</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;有效性判断依据&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;视频文本与三国杀玩法强相关，出现了“杀/闪/诸葛连弩/酒杀/吃桃/主公/奸臣”等典型术语和身份博弈用语，能识别出主题为三国杀身份模式的卡牌对战。虽有少量ASR噪音（如个别词句混乱），整体可识别且不影响核心信息判断。&quot;</span><span class="hljs-punctuation">,</span><br><br><span class="hljs-attr">&quot;联网搜索相关性&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;相关&quot;</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;相关性判断依据&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;联网搜索内容围绕“三国杀：一将成名”展开，描述了其为三国杀IP的策略卡牌手游，包含身份场、国战等核心玩法，与视频中的“主公/忠/反/内、杀/闪、诸葛连弩、酒杀”等要素相吻合，且与产品名称一致，指向同一游戏主题。&quot;</span><span class="hljs-punctuation">,</span><br><br><span class="hljs-attr">&quot;联网搜索真实性&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;真实&quot;</span><span class="hljs-punctuation">,</span><br><span class="hljs-attr">&quot;真实性判断依据&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;联网搜索内容为游戏常见信息项（类型、玩法模式、目标人群、付费与活动等），与三国杀IP的公开认知一致，未见无关广告或自相矛盾之处，内部逻辑自洽；且在相关性判断为“相关”的前提下，整体描述可信。&quot;</span><br><span class="hljs-punctuation">&#125;</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="五、建设成果"><a href="#五、建设成果" class="headerlink" title="五、建设成果"></a>五、建设成果</h2><h3 id="5-1-模型评测公信性"><a href="#5-1-模型评测公信性" class="headerlink" title="5.1 模型评测公信性"></a><strong>5.1 模型评测公信性</strong></h3><ol>
+<li>一致性保障方式<ol>
+<li>评测标准明确化：制定详细评分细则，每维度给出具体示例，杜绝模糊描述</li>
+<li>多人投票机制：每样本5人独立评测，取多数票或平均分。分歧较大时可人工介入</li>
+<li>Arena对战评测：进一步进行评测模型调优</li>
+<li>金标准定期校验：准备x条专家标注的金标准样本。模型评测一致率 &gt; x%方可准入</li>
+<li>Kappa系数驱动的评测一致性调优</li>
+<li>固定测试环境： 锁定随机种子（seed&#x3D;42）、温度（temp&#x3D;0）、Promot模板以及API版本</li>
+</ol>
+</li>
+<li><strong>人工 &amp; 模型评测一致性结论</strong><ol>
+<li>拉通业务产品、「美学与评测中心」的同学跨团队协同，对 <strong>10w+</strong> 线上真实评论数据<strong>人工标注</strong>，基于8维指标逐条打分</li>
+<li>对每个评测维度，分别进行人工 与 模型 评测结果的余弦相似度计算（余弦相似度 &#x3D; (人工向量 · 模型向量) &#x2F; (‖人工向量‖ × ‖模型向量‖)）</li>
+<li>在大样本验证集上，各维度余弦相似度综合值达到 92% 以上，评论评测体系达到高可用标准，正式接入业务流程</li>
+</ol>
+</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/9.png" srcset="/img/loading.gif" lazyload alt="图片描述">
+</div>
+
+
+
+<h3 id="5-2-评测效率"><a href="#5-2-评测效率" class="headerlink" title="5.2 评测效率"></a><strong>5.2 评测效率</strong></h3><ol>
+<li><p>核心问题： 评测整体耗时过长——单组测试集（2000条数据）完整模型评测耗时约 2.5d+，制约敏捷迭代以及上线速度</p>
+</li>
+<li><p>解决方案：围绕模型选型、Prompt调优、评测任务拆分、工程自动化四个维度系统性提效，将评测耗时压缩至 0.2d</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>关键动作</th>
+<th>具体内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型选型</td>
+<td>针对评论业务近百款人设，系统评测市面主流模型能力，优选在评论评测场景下效果更优、成本更低、推理速度更快的最优模型</td>
+</tr>
+<tr>
+<td><strong>Prompt约束</strong></td>
+<td>输入侧：压缩指令长度，精简表达，删除冗余描述与无效修饰，减少输入 Token 消耗<br>推理侧：采用 CoT 链式思考，降低 temperature，减少不必要的推理耗时<br>输出侧：规范 JSON Schema 结构化输出，禁止输出解释性文本、格式冗余与推理过程文字</td>
+</tr>
+<tr>
+<td><strong>评测任务并行拆分</strong></td>
+<td>将大规模评测任务按行业 × 意图维度分解为多个独立子任务，多路裁判员并行处理</td>
+</tr>
+<tr>
+<td><strong>全链路自动化</strong></td>
+<td>打通评测全流程，实现零人工干预自动执行：Hive数据提取 → 数据清洗过滤 → Excel数据集构造 → 平台上传 → 任务创建 → 任务启动 → 得分统计计算 → Badcase归因 → 看板生成</td>
+</tr>
+</tbody></table>
+<h3 id="5-3-收益分析"><a href="#5-3-收益分析" class="headerlink" title="5.3 收益分析"></a><strong>5.3 收益分析</strong></h3><ol>
+<li>业务提效<ol>
+<li><strong>【测试覆盖度提升】</strong>系统性提升评论业务整体测试覆盖广度与深度，构建全场景评测能力</li>
+<li><strong>【专利沉淀】</strong>提交专利 3 篇，赋能横向AI类业务评测建设</li>
+</ol>
+</li>
+<li>问题召回与修复<ol>
+<li>整体成果：支撑业务需求上线 20+ 个，累计执行评测 200+ 轮，有效召回并拦截问题 30+ 例，Badcase 整体修复率达 90%+<a target="_blank" rel="noopener" href="https://team.corp.kuaishou.com/project/P920/list?viewId=V15602&group=sectionId&taskDataShowStatus=TILE&filter%5B0%5D%5BfieldKey%5D=taskDisplayRule&filter%5B0%5D%5BfieldType%5D=DROP_DOWN_SINGLE&filter%5B0%5D%5BfieldValue%5D%5B0%5D=UNFINISHED_TASKS_AND_SEVEN_FINISHED_TASKS&filter%5B0%5D%5BfilterConditionType%5D=EQUAL_TO&filter%5B0%5D%5BlinkOperator%5D=and&sorter%5Btype%5D=endAt&sorter%5Bvalue%5D=desc&listPageType=ALL&expandKeys%5B0%5D=S246436">dsp评论评测问题集</a></li>
+<li>处置原则：<ol>
+<li>客观问题与根因明确的问题 → 已全部闭环解决</li>
+<li>偏主观问题 → 因指标间存在天然冲突关系，结合当前策略持续产生正向业务指标，产品决定暂不调整，后续持续观察数据表现</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>内容质量与用户体验提升</li>
+<li>【内容质量】搭建 [dsp评论评测看板]，评测驱动评论内容质量持续提升 6.46 -&gt; 7.91，整体提升 20.2%</li>
+<li>【用户体验】带动内外循环场景全面增长，用户评论区停留时长+15.6%、短视频漫剧GMV+2.3%、大盘预期花费+1.79%</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/model_evaluation_pic/10.png" srcset="/img/loading.gif" lazyload alt="图片描述" style="zoom:35%;">
+</div>
+
+
+
+
+
+
+<p><strong>经验总结：</strong></p>
+<ol>
+<li>业务评测<strong>前期的数据准备和指标调研比自动化流程跑通更重要</strong>，数据和指标是是验证模型效果好坏的重要组成内容，数据集太过片面可能存在过拟合的风险，指标定的准后续才能减少返工。</li>
+<li>裁判员调优时选择的<strong>few-shot很重要</strong>，需贴合真实业务场景的分布特征；知识库也不是越多越好，过度堆砌非核心场景的知识内容，反而易引发模型的<strong>过拟合</strong>问题，干扰意图判定与应答的精准性。</li>
+<li>不要为了指标评测，评测的目的不是为了挖掘更多的Badcase，而是让业务发现问题进行<strong>持续迭代</strong>，最终为业务带来收益转化，<strong>Badcase修复率</strong>才是最终导向。</li>
+<li><strong>不要过度依赖自动化</strong>，模型在一定程度上还是具有随机性的，自动化能发现大多数的问题，有些问题还是需要人工进行二次Check才能准确判断。</li>
+</ol>
+<h1 id="二、视频评测"><a href="#二、视频评测" class="headerlink" title="二、视频评测"></a>二、视频评测</h1><h2 id="2-1-视频抽帧"><a href="#2-1-视频抽帧" class="headerlink" title="2.1 视频抽帧"></a>2.1 视频抽帧</h2><h3 id="2-1-1-背景"><a href="#2-1-1-背景" class="headerlink" title="2.1.1 背景"></a>2.1.1 背景</h3><ol>
+<li>目的：针对视频类评测物料，建立智能抽帧能力。在抽帧数量和处理成本可控的前提下，从视频中提取清晰、低冗余、覆盖主要内容的代表帧，并保留原始时间位置，供后续预览、识别或视频理解使用</li>
+</ol>
+<h3 id="2-2-2-核心功能流程"><a href="#2-2-2-核心功能流程" class="headerlink" title="2.2.2 核心功能流程"></a>2.2.2 核心功能流程</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs text">视频输入与校验<br>      ↓<br>HSV切分法 确定镜头边界<br>      ↓<br>光流法 寻找关键帧<br>      ↓<br>关键结果数据送评<br></code></pre></td></tr></table></figure>
+
+<h4 id="1-视频输入与校验"><a href="#1-视频输入与校验" class="headerlink" title="1. 视频输入与校验"></a>1. 视频输入与校验</h4><ul>
+<li>校验视频可访问、可解码，获取时长、分辨率、帧率等信息。</li>
+<li>识别旋转信息，保证分析画面和输出方向一致。</li>
+<li>配置最大输出数量、分析采样间隔、最小帧间隔等参数。</li>
+<li>区分空视频、解码失败、处理中断等情况。</li>
+</ul>
+<h4 id="2-HSV镜头切分"><a href="#2-HSV镜头切分" class="headerlink" title="2. HSV镜头切分"></a>2. HSV镜头切分</h4><ol>
+<li><p>目的</p>
+<ol>
+<li><p>为不同内容提供覆盖机会，避免只抽中运动最剧烈的片段。</p>
+</li>
+<li><p>避免把镜头切换造成的大幅变化误判为主体运动。</p>
+</li>
+</ol>
+</li>
+<li><p>提取用于比较的图像信息：</p>
+<p>比较 HSV 颜色空间中的色相、饱和度和亮度，也可以配置边缘信息</p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>含义</th>
+<th>变化示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>色相 H</td>
+<td>是什么颜色</td>
+<td>红色变成蓝色</td>
+</tr>
+<tr>
+<td>饱和度 S</td>
+<td>颜色有多鲜艳</td>
+<td>鲜红变成灰淡的红</td>
+</tr>
+<tr>
+<td>亮度 V</td>
+<td>颜色的明暗程度</td>
+<td>画面由暗变亮</td>
+</tr>
+</tbody></table>
+</li>
+<li><p>计算相邻帧的变化分数</p>
+</li>
+</ol>
+<figure class="highlight markdown"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs markdown">变化分数 = 色相变化 × 权重<br><span class="hljs-bullet">         +</span> 饱和度变化 × 权重<br><span class="hljs-bullet">         +</span> 亮度变化 × 权重<br></code></pre></td></tr></table></figure>
+
+<p>实际实现还会做相应的平均和归一化。</p>
+<ol start="3">
+<li>根据阈值筛选边界，输出分段视频&#x2F;帧</li>
+</ol>
+<figure class="highlight excel"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs excel">时间位置：  <span class="hljs-built_in">t</span>₁   <span class="hljs-built_in">t</span>₂   <span class="hljs-built_in">t</span>₃   <span class="hljs-built_in">t</span>₄   <span class="hljs-built_in">t</span>₅<br>变化分数：   <span class="hljs-number">3</span>    <span class="hljs-number">5</span>    <span class="hljs-number">4</span>   <span class="hljs-number">58</span>    <span class="hljs-number">6</span><br>                         ↑<br>                  超过阈值，候选切镜<br></code></pre></td></tr></table></figure>
+
+<p>同时设置“最短镜头长度”，避免连续几帧都被判断成新的镜头。</p>
+<h4 id="3-光流法寻找关键帧"><a href="#3-光流法寻找关键帧" class="headerlink" title="3. 光流法寻找关键帧"></a>3. 光流法寻找关键帧</h4><ol>
+<li><p>分段帧预处理</p>
+<ol>
+<li>缩小到统一分辨率，减少计算量。</li>
+<li><mark>转成灰度图</mark>，供常见光流算法使用。</li>
+<li>必要时轻度降噪。</li>
+</ol>
+</li>
+<li><p>计算相邻帧的光流</p>
+</li>
+</ol>
+<p>如某个位置的光流是 <code>(3, 4)</code>，表示这个位置的图像点，估计向右移动了 3 像素、向下移动了 4 像素。</p>
+<ol start="3">
+<li><p>将光流汇总成运动强度</p>
+<ol>
+<li><p>先计算每个像素的位移幅度，再汇总成一个分数。这里的分数表示<strong>相邻分析帧之间的平均位移幅度</strong>，不是重要程度，也不是严格意义上的速度。若要比较不同时间间隔下的运动快慢，还需要除以实际时间差。</p>
+<figure class="highlight excel"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs excel">时间：       <span class="hljs-built_in">t</span>₁   <span class="hljs-built_in">t</span>₂   <span class="hljs-built_in">t</span>₃   <span class="hljs-built_in">t</span>₄   <span class="hljs-built_in">t</span>₅   <span class="hljs-built_in">t</span>₆<br>运动强度：  <span class="hljs-number">0.2</span>  <span class="hljs-number">0.3</span>  <span class="hljs-number">1.5</span>  <span class="hljs-number">4.8</span>  <span class="hljs-number">1.2</span>  <span class="hljs-number">0.3</span><br>                           ↑<br>                       运动较强<br></code></pre></td></tr></table></figure>
+</li>
+<li><p>寻找显著峰值或连续高运动区间</p>
+<ol>
+<li><strong>显著性</strong>：比附近的运动水平明显更高，而不是一点点波动。</li>
+<li><strong>最小时间间隔</strong>：避免同一个动作被反复选中。</li>
+<li><strong>候选数量上限</strong>：避免一个剧烈运动的镜头占满全部抽帧预算。</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+<h4 id="4-关键结果数据送评"><a href="#4-关键结果数据送评" class="headerlink" title="4. 关键结果数据送评"></a>4. 关键结果数据送评</h4><ol>
+<li>最终结果为：关键帧图片 + 分段视频 + 动量趋势图</li>
+</ol>
+<p>峰值附近可能出现运动模糊、遮挡或转场。建议把峰值作为“事件定位点”，在它前后的小窗口中进一步选择：</p>
+<ul>
+<li>相对清晰；</li>
+<li>曝光合理；</li>
+<li>主体完整；</li>
+<li>不处于明显转场；</li>
+<li>对下游任务有用的画面。</li>
+</ul>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%9D%82%E8%B0%88/" class="category-chain-item">杂谈</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%9D%82%E8%B0%88/" class="print-no-link">#杂谈</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>模型评测</div>
+      <div>http://example.com/2026/12/02/模型评测/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>张辰</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月2日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/03/AI%20Auto%20Test/" title="AI Auto Test">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">AI Auto Test</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/11/25/%E8%B5%84%E6%8D%9F%E9%98%B2%E6%8A%A4%E5%8F%8AAI%E7%89%A9%E6%96%99%E5%B7%A1%E6%A3%80/" title="资损防护及AI物料巡检">
+                        <span class="hidden-mobile">资损防护及AI物料巡检</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量
+        <span id="busuanzi_value_site_pv"></span>
+        次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数
+        <span id="busuanzi_value_site_uv"></span>
+        人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

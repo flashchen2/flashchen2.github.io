@@ -1,0 +1,940 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="张辰">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="资损防护及AI物料巡检">
+<meta property="og:type" content="article">
+<meta property="og:title" content="资损防护及AI物料巡检">
+<meta property="og:url" content="http://example.com/2026/11/25/%E8%B5%84%E6%8D%9F%E9%98%B2%E6%8A%A4%E5%8F%8AAI%E7%89%A9%E6%96%99%E5%B7%A1%E6%A3%80/index.html">
+<meta property="og:site_name" content="Hexo">
+<meta property="og:description" content="资损防护及AI物料巡检">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/img/model_evaluation_pic/1.png">
+<meta property="article:published_time" content="2026-11-25T12:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-06T12:34:43.209Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="杂谈">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="http://example.com/img/model_evaluation_pic/1.png">
+  
+  
+    <meta name="referrer" content="no-referrer-when-downgrade">
+  
+  
+  <title>资损防护及AI物料巡检 - Hexo</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.6","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.0.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/banner_hexo.jpg') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="资损防护及AI物料巡检"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-11-25 20:00" pubdate>
+          2026年11月25日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          3.3k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          28 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">资损防护及AI物料巡检</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h1 id="一、项目介绍"><a href="#一、项目介绍" class="headerlink" title="一、项目介绍"></a>一、项目介绍</h1><h2 id="1-1-资损防护"><a href="#1-1-资损防护" class="headerlink" title="1.1 资损防护"></a>1.1 资损防护</h2><ol>
+<li>资损防护的核心：<strong>从影响广告投放的数据库字段出发，反向找到业务入口，建立资损风险血缘；再将每次代码变更关联到风险、测试用例、巡检和对账，并通过发布卡点确保风险得到验证。</strong></li>
+<li>存量建设</li>
+</ol>
+<figure class="highlight gauss"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs gauss">核心场景圈选<br>    ↓<br>DAS 表字段梳理 → 字段业务语义与资损级别标注<br>    ↓<br><span class="hljs-built_in">Code</span> <span class="hljs-keyword">Graph</span> 逆向追溯 → 找到接口入口及入参映射<br>    ↓<br>建立资损血缘图谱 → 发现并确认多表级联规则<br>                              ↓<br></code></pre></td></tr></table></figure>
+
+<ol start="3">
+<li>增量保障</li>
+</ol>
+<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs">                             ↓<br>需求代码变更 → 匹配受影响字段、接口和级联链路<br>    ↓<br>AI 识别风险 → 推荐测试用例与验证方案<br>    ↓<br>准入：确认风险与用例<br>    ↓<br>准出：自动化测试 + 物料巡检 + 对账验证<br>    ↓<br>发布卡点：高风险变更未执行资损验证则阻断<br>    ↓<br>持续运营：覆盖率、对账有效性、风险闭环检查<br>    └────────────反馈完善血缘与规则库<br></code></pre></td></tr></table></figure>
+
+
+
+<h2 id="1-2-物料巡检"><a href="#1-2-物料巡检" class="headerlink" title="1.2 物料巡检"></a>1.2 物料巡检</h2><ol>
+<li>物料巡检是一套面向业务数据正确性的持续校验机制：通过采集业务数据、配置校验规则和执行巡检任务，发现字段取值异常、场景约束不满足以及跨字段、跨表数据不一致等问题。</li>
+<li>引入 AI 后，可以利用真实业务链路中的 Trace、SQL、Binlog 和业务知识，自动发现并推荐候选规则，减少人工梳理成本，形成“规则发现—验证确认—巡检执行—反馈优化”的闭环。</li>
+<li>常用于解决资损相关的问题，由相应业务或者das确定资损相关字段后，进行物料巡检</li>
+</ol>
+<h2 id="1-2-物料巡检解决什么问题"><a href="#1-2-物料巡检解决什么问题" class="headerlink" title="1.2 物料巡检解决什么问题"></a>1.2 物料巡检解决什么问题</h2><p>接口调用成功，并不一定代表最终落库的数据正确。物料巡检主要补充以下检查：</p>
+<table>
+<thead>
+<tr>
+<th>检查类型</th>
+<th>关注问题</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>字段取值检查</td>
+<td>枚举、范围、空值是否符合约定</td>
+<td>某业务场景下，营销目标只能取指定枚举</td>
+</tr>
+<tr>
+<td>场景约束检查</td>
+<td>特定条件下，配置是否符合业务规则</td>
+<td>商品搜索托管场景不支持预算智投</td>
+</tr>
+<tr>
+<td>跨字段依赖检查</td>
+<td>多个字段之间是否满足依赖关系</td>
+<td>某状态下必须填写对应说明字段</td>
+</tr>
+<tr>
+<td>跨表一致性检查</td>
+<td>关联实体的配置是否一致</td>
+<td>聚合 Project 与 Unit 数据后，检查关联配置</td>
+</tr>
+<tr>
+<td>变更行为检查</td>
+<td>一次数据更新是否符合预期</td>
+<td>修改业务字段时，是否同步维护更新时间</td>
+</tr>
+</tbody></table>
+<h1 id="二、存量资损建设：弄清楚“哪些地方可能产生资损”"><a href="#二、存量资损建设：弄清楚“哪些地方可能产生资损”" class="headerlink" title="二、存量资损建设：弄清楚“哪些地方可能产生资损”"></a>二、存量资损建设：弄清楚“哪些地方可能产生资损”</h1><h3 id="1-圈选核心业务场景"><a href="#1-圈选核心业务场景" class="headerlink" title="1. 圈选核心业务场景"></a>1. 圈选核心业务场景</h3><p>从前后端两个方向确定范围：</p>
+<ul>
+<li><strong>前端视角</strong>：结合高 PV 页面、客户操作动线和高 QPS 接口，识别核心操作场景。</li>
+<li><strong>后端视角</strong>：从 DAS 下发涉及的表字段出发，反向补齐业务入口，发现仅靠流量圈选容易遗漏的链路。</li>
+</ul>
+<p>产出是核心场景清单，以及对应的接口、字段和测试覆盖情况。文档提出同步更新 Case 大图，并确认自动化缺口。</p>
+<h3 id="2-建立资损字段知识库"><a href="#2-建立资损字段知识库" class="headerlink" title="2. 建立资损字段知识库"></a>2. 建立资损字段知识库</h3><p>整合三类信息：</p>
+<ul>
+<li>DAS 下发配置：涉及哪些表、字段和下发规则。</li>
+<li>数据库 DDL：字段类型、约束和表结构。</li>
+<li>Entity 代码及注释：字段映射和业务含义。</li>
+</ul>
+<p>通过 AI 辅助标注字段类别、业务语义、资损影响级别和读写类型。例如，重点关注出价、预算、投放状态、投放时间等字段。</p>
+<p>产出可以理解为：</p>
+<p>txt</p>
+<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">表 → 字段 → 业务含义 → 资损级别 → 读写类型 → 下发规则<br></code></pre></td></tr></table></figure>
+
+<p>这一步解决的是：<strong>哪些数据会影响投放，出错后可能造成什么风险。</strong></p>
+<h3 id="3-字段反向递归至业务入口"><a href="#3-字段反向递归至业务入口" class="headerlink" title="3. 字段反向递归至业务入口"></a>3. 字段反向递归至业务入口</h3><figure class="highlight arduino"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs arduino">DB 字段<br>  → Mapper / DAO<br>  → Repo / Service<br>  → 跨服务调用关系（SAO / RPC <span class="hljs-built_in">Client</span>）<br>  → Controller<br>  → HTTP Path<br></code></pre></td></tr></table></figure>
+
+<p>追溯过程中，需要穿透包装类和跨仓库 RPC 调用，不能停在中间 Service 或 Client。</p>
+<p>到达入口后，继续建立：</p>
+<figure class="highlight excel"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs excel">接口请求字段 → 中间业务处理 → <span class="hljs-built_in">DB</span> 字段<br></code></pre></td></tr></table></figure>
+
+<p>每条血缘记录应包含接口、表字段、操作类型、代码定位证据、调用路径和资损级别。</p>
+<p>这一步解决的是：<strong>哪些用户操作和接口，能够修改这些高风险字段。</strong></p>
+<h3 id="4-补齐多表级联规则"><a href="#4-补齐多表级联规则" class="headerlink" title="4. 补齐多表级联规则"></a>4. 补齐多表级联规则</h3><p>纵向调用链确定后，再分析横向数据关系，例如：</p>
+<ul>
+<li>计划状态变化是否正确影响单元、创意。</li>
+<li>出价配置是否与下游计费模式匹配。</li>
+<li>投放时间是否导致非预期跑量。</li>
+<li>定向配置在关联表之间是否一致。</li>
+<li>多表新增字段是否正确同步。</li>
+</ul>
+<p>文档中的发现方式是：</p>
+<p><strong>同一 Service 操作多张表 → AI 推断可能的级联约束 → QA 确认采纳。</strong></p>
+<p>需要注意，“操作了多张表”只是发现规则的线索，不能直接证明这些表必须同步取值；最终规则仍需业务语义和代码证据支持。</p>
+<p>最终形成三类血缘：</p>
+<table>
+<thead>
+<tr>
+<th>血缘类型</th>
+<th>回答的问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>纵向血缘</td>
+<td>哪个接口通过哪条调用链影响了这个字段？</td>
+</tr>
+<tr>
+<td>横向血缘</td>
+<td>这个字段变化后，哪些关联表和实体也应发生变化？</td>
+</tr>
+<tr>
+<td>入参到字段的映射</td>
+<td>请求中的哪个参数最终影响哪个数据库字段？</td>
+</tr>
+</tbody></table>
+<h1 id="三、增量资损保障：每次需求变更如何进入资损检查"><a href="#三、增量资损保障：每次需求变更如何进入资损检查" class="headerlink" title="三、增量资损保障：每次需求变更如何进入资损检查"></a>三、增量资损保障：每次需求变更如何进入资损检查</h1><h3 id="1-生成变更影响画像"><a href="#1-生成变更影响画像" class="headerlink" title="1. 生成变更影响画像"></a>1. 生成变更影响画像</h3><p>从代码 diff 出发，通过 AST 分析识别变更涉及的字段和逻辑，再查询字段知识库及调用链图谱，确定：</p>
+<ul>
+<li>是否涉及资损字段。</li>
+<li>影响哪些接口和业务场景。</li>
+<li>是否影响关联表及其他产品链路。</li>
+<li>哪些现有级联规则需要重新验证。</li>
+</ul>
+<p>不只是检查“改了哪个接口”，还要检查“这个改动会影响哪些投放数据和下游行为”。</p>
+<h3 id="2-AI-输出风险与推荐用例"><a href="#2-AI-输出风险与推荐用例" class="headerlink" title="2. AI 输出风险与推荐用例"></a>2. AI 输出风险与推荐用例</h3><p>将以下内容交给风险识别 Agent：</p>
+<p>txt</p>
+<figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs">变更内容 + 字段资损级别 + 调用链路 + 多表级联规则<br></code></pre></td></tr></table></figure>
+
+<p>输出高、中、低风险等级，以及对应的验证场景和推荐用例，建立：</p>
+<p><strong>资损场景 → 测试用例 → 自动化脚本</strong>的映射关系。</p>
+<p>AI 负责辅助发现风险和推荐验证方式，后续必须有确认、执行和结果处理，不能停留在生成风险报告。</p>
+<h1 id="四、物料巡检工作流程"><a href="#四、物料巡检工作流程" class="headerlink" title="四、物料巡检工作流程"></a>四、物料巡检工作流程</h1><h2 id="4-1-规则生成链路"><a href="#4-1-规则生成链路" class="headerlink" title="4.1 规则生成链路"></a>4.1 规则生成链路</h2><ul>
+<li><strong>存量规则发现</strong>：基于历史 Trace SQL 模板，结合 Binlog 还原有价值的 SQL 明细，发现已有业务中的数据模式。</li>
+<li><strong>增量规则发现</strong>：围绕变更接口、测试泳道和时间范围，分析相关 SQL，推荐本次变更需要补充的规则。</li>
+</ul>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs text"><br>需求 / 接口 / 表范围<br>        ↓<br>Trace、SQL、Binlog + 表结构、业务知识<br>        ↓<br>数据清洗与场景归类<br>        ↓<br>AI 规则推荐 → 规则融合 → 验证与人工确认<br><br></code></pre></td></tr></table></figure>
+
+
+
+<h2 id="4-2-巡检执行链路"><a href="#4-2-巡检执行链路" class="headerlink" title="4.2 巡检执行链路"></a>4.2 巡检执行链路</h2><ul>
+<li><strong>离线巡检</strong>：通过报表中台接入数据源，绑定规则后，由定时任务触发扫描。</li>
+<li><strong>实时巡检</strong>：通过 Kafka 接收物料数据或关联后的数据视图，消息到达后触发诊断。</li>
+</ul>
+<figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs awk">                                      ↓<br>                                  已确认规则<br>                                      ↓<br>离线数据 <span class="hljs-regexp">/ 实时数据 → 数据源与规则绑定 → 巡检任务 (人工/</span>ai)<br>                                      ↓<br>                               报告、告警、问题反馈<br>                                      ↓<br>                               修正规则与补充知识<br></code></pre></td></tr></table></figure>
+
+
+
+<p>手册中，任务试运行默认检查最近 100 条数据，定时巡检默认扫描近一小时数据；这些属于文档描述的默认行为，实际使用需核对当前配置。</p>
+<h1 id="五、智能巡检规则"><a href="#五、智能巡检规则" class="headerlink" title="五、智能巡检规则"></a>五、智能巡检规则</h1><h3 id="5-1-数据源信息输入"><a href="#5-1-数据源信息输入" class="headerlink" title="5.1 数据源信息输入"></a>5.1 数据源信息输入</h3><p>根据文档，核心输入是 Trace、SQL 模板及 SQL 明细；为提高规则质量，还需要补充表结构和业务语义。</p>
+<table>
+<thead>
+<tr>
+<th>输入信息</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trace 与接口信息、服务 KSN</td>
+<td>确定 SQL 属于哪个业务操作</td>
+</tr>
+<tr>
+<td>表名、SQL 模板</td>
+<td>识别读写表、过滤条件、更新字段和操作模式</td>
+</tr>
+<tr>
+<td>SQL 明细及 Binlog</td>
+<td>提供实际取值和变更事实</td>
+</tr>
+<tr>
+<td>DDL、字段类型、注释</td>
+<td>确认字段定义、可空性和结构约束</td>
+</tr>
+<tr>
+<td>业务文档、枚举定义、知识图谱</td>
+<td>解释业务含义及合法约束</td>
+</tr>
+<tr>
+<td>需求team、sql采样时间</td>
+<td>避免sql的无效采样</td>
+</tr>
+</tbody></table>
+<p>这里需要区分两种情况：</p>
+<ul>
+<li>保留无关字段的占位符，有助于减少噪音。</li>
+<li>关键业务字段也只有占位符时，无法可靠推断其枚举和数值范围。</li>
+</ul>
+<h3 id="5-2-数据清洗-提取"><a href="#5-2-数据清洗-提取" class="headerlink" title="5.2 数据清洗 &amp; 提取"></a>5.2 数据清洗 &amp; 提取</h3><p>在送入模型之前，对 SQL 和样本进行处理：</p>
+<ol>
+<li>清理重复 SQL、无效记录和格式噪音。</li>
+<li>按业务、环境、接口、表及操作类型分组。</li>
+<li>提取 <code>WHERE</code> 条件、<code>INSERT</code> 字段、<code>UPDATE SET</code> 字段及实际值。过滤 select 对应sql语句</li>
+<li>区分字段未出现、显式写入 <code>NULL</code>、实际取值未知等情况。</li>
+<li>保留来源和样本数量，便于验证与追溯。</li>
+</ol>
+<h3 id="5-3-规则挖掘-推理"><a href="#5-3-规则挖掘-推理" class="headerlink" title="5.3 规则挖掘 &amp; 推理"></a>5.3 规则挖掘 &amp; 推理</h3><p>规则推理主要分为三类：</p>
+<p><strong>1. 数值范围与枚举候选</strong></p>
+<p>分析字段的取值分布、边界和异常值，发现可能的正数约束、枚举集合或时间关系。</p>
+<p>注意：样本中只出现几个值，不等于业务只允许这几个值。正式枚举应由代码、配置或业务文档确认。</p>
+<p><strong>2. 条件逻辑规则</strong></p>
+<p>将场景字段组合视为条件，利用 Apriori 等算法发现：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">当条件 A、B 同时成立时，字段 C 通常满足约束 D。<br></code></pre></td></tr></table></figure>
+
+<p>例如，围绕“营销目标＋广告类型＋投放方式”，发现对应的配置限制。</p>
+<p>建议同时保留：</p>
+<ul>
+<li>支持度：条件与结论同时成立的样本占比。</li>
+<li>置信度：满足条件的样本中，结论成立的比例。</li>
+<li>样本量和反例数量。</li>
+</ul>
+<p>模型自行输出的“置信度 100%”，不能替代这些可复算的统计证据。</p>
+<p><strong>3. 跨字段、跨表依赖规则</strong></p>
+<p>结合字段关系和业务知识，发现状态与说明字段、主表与扩展表、父子实体之间的约束。</p>
+<p>跨表规则还需要明确关联键、业务隔离条件及数据到达时序。仅看到两张表出现在同一接口中，不足以证明字段必须相等或同步变化。</p>
+<h3 id="5-4-规则融合与去重"><a href="#5-4-规则融合与去重" class="headerlink" title="5.4 规则融合与去重"></a>5.4 规则融合与去重</h3><p>原文提出三种融合思路：</p>
+<ul>
+<li>保留各规则共有的条件。</li>
+<li>将相同字段的不同取值合并为 <code>OR</code> 或 <code>IN</code>。</li>
+<li>取子规则置信度的最小值，作为保守参考。</li>
+</ul>
+<p>实际落地时还需要防止过度泛化。例如：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">原始场景：(A=1 且 B=1) 或 (A=2 且 B=2)<br></code></pre></td></tr></table></figure>
+
+<p>不能直接改为：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs text">A in [1,2] 且 B in [1,2]<br></code></pre></td></tr></table></figure>
+
+<p>后者额外包含了 <code>(1,2)</code> 和 <code>(2,1)</code>，这些组合没有原始规则支持。</p>
+<p>因此，融合后的规则需要重新统计覆盖范围和反例；子规则的最低置信度，也不能保证融合后规则在新增场景中的可靠性。</p>
+<h3 id="5-5-验证并转换为可执行规则"><a href="#5-5-验证并转换为可执行规则" class="headerlink" title="5.5 验证并转换为可执行规则"></a>5.5 验证并转换为可执行规则</h3><p>建议将生成结果先作为候选规则，经过以下检查后再启用：</p>
+<ul>
+<li><strong>证据检查</strong>：约束来自业务定义，还是仅来自样本推测。</li>
+<li><strong>语义检查</strong>：没有将 SQL 参数条件误当成全表数据约束。</li>
+<li><strong>表达式检查</strong>：字段映射、类型、空值和运算符符合执行引擎要求。</li>
+<li><strong>样本验证</strong>：覆盖正常、异常、边界及不适用场景。</li>
+<li><strong>人工确认</strong>：由业务或测试负责人确认适用范围和例外条件。</li>
+</ul>
+<p>平台手册描述了枚举规则和 MVEL 规则，并支持选择数据源调试。但《物料巡检》仍将“规则转表达式”列为待办，不能据此认定 AI 推荐到可执行表达式已经全面自动化。</p>
+<h1 id="六、一个完整示例"><a href="#六、一个完整示例" class="headerlink" title="六、一个完整示例"></a>六、一个完整示例</h1><p>以手册中的“商品搜索托管不支持预算智投”为例：</p>
+<h3 id="业务约束"><a href="#业务约束" class="headerlink" title="业务约束"></a>业务约束</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs text">适用条件：<br>marketing_objective = 1<br>且 ad_type = 1<br>且 delivery_method = 2<br><br>期望：<br>budget_smart_allocation = 2<br></code></pre></td></tr></table></figure>
+
+<h3 id="AI-的作用"><a href="#AI-的作用" class="headerlink" title="AI 的作用"></a>AI 的作用</h3><p>AI 从样本中发现条件组合与字段取值的关联，再结合业务文档确认其含义，输出：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">规则名称：商品搜索托管预算智投配置检查<br>适用场景：商品搜索托管<br>检查字段：budget_smart_allocation<br>期望取值：2<br>依据：业务文档约束＋样本统计<br>状态：待验证<br></code></pre></td></tr></table></figure>
+
+<h3 id="校验逻辑"><a href="#校验逻辑" class="headerlink" title="校验逻辑"></a>校验逻辑</h3><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs text">如果不属于商品搜索托管场景：<br>    不适用<br><br>如果属于该场景：<br>    检查 budget_smart_allocation 是否为 2<br></code></pre></td></tr></table></figure>
+
+<p>转换为 MVEL 前，需要确认平台如何处理“不适用”、字段缺失以及返回值含义。不要直接把推荐文本当作可上线表达式。</p>
+<p>验证时至少包括：场景内合法值、场景内非法值、字段为空，以及场景外数据不会被误报。</p>
+<h1 id="七、接入平台与持续优化"><a href="#七、接入平台与持续优化" class="headerlink" title="七、接入平台与持续优化"></a>七、接入平台与持续优化</h1><p>依据文档，AI 推荐规则可写入平台推荐列表；《物料巡检》记录了推荐规则表 <code>ad_material_rule_cover</code>，其中 <code>ruleType = 2</code> 表示 AI 推荐规则。</p>
+<p>推荐的落地闭环是：</p>
+<ol>
+<li><strong>生成候选规则</strong>：保留来源接口、表、推断依据和样本证据。</li>
+<li><strong>确认并调试</strong>：完成业务审核、表达式校验及样本验证。</li>
+<li><strong>绑定巡检任务</strong>：选择正确的数据源、业务范围和执行方式。</li>
+<li><strong>先观察再扩大使用</strong>：根据误报、漏报和场景覆盖情况调整规则。</li>
+<li><strong>反馈优化</strong>：将真实问题、业务例外和误报原因补回规则生成上下文。</li>
+</ol>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E6%9D%82%E8%B0%88/" class="category-chain-item">杂谈</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%9D%82%E8%B0%88/" class="print-no-link">#杂谈</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>资损防护及AI物料巡检</div>
+      <div>http://example.com/2026/11/25/资损防护及AI物料巡检/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>张辰</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年11月25日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/02/%E6%A8%A1%E5%9E%8B%E8%AF%84%E6%B5%8B/" title="模型评测">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">模型评测</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/02/25/AI%E5%A4%A7%E6%A8%A1%E5%9E%8B/" title="AI大模型">
+                        <span class="hidden-mobile">AI大模型</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  <script>
+  Fluid.utils.createScript('https://lib.baomitu.com/mermaid/8.14.0/mermaid.min.js', function() {
+    mermaid.initialize({"theme":"default"});
+
+    Fluid.utils.listenDOMLoaded(function() {
+      Fluid.events.registerRefreshCallback(function() {
+        if ('mermaid' in window) {
+          mermaid.init();
+        }
+      });
+    });
+  });
+</script>
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+    <div class="statistics">
+  
+  
+
+  
+    
+      <span id="busuanzi_container_site_pv" style="display: none">
+        总访问量
+        <span id="busuanzi_value_site_pv"></span>
+        次
+      </span>
+    
+    
+      <span id="busuanzi_container_site_uv" style="display: none">
+        总访客数
+        <span id="busuanzi_value_site_uv"></span>
+        人
+      </span>
+    
+    
+  
+</div>
+
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+  <script defer src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

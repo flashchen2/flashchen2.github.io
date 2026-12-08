@@ -25,7 +25,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/ai_pic/1.jpg">
 <meta property="article:published_time" content="2026-02-25T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-08-06T08:09:44.631Z">
+<meta property="article:modified_time" content="2026-12-06T12:48:53.379Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Web开发">
 <meta property="article:tag" content="ai">
@@ -225,7 +225,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          1.7k 字
+          3.1k 字
         
       </span>
     
@@ -236,7 +236,7 @@
         
         
         
-          15 分钟
+          27 分钟
         
       </span>
     
@@ -352,9 +352,153 @@
 </li>
 </ol>
 <h2 id="7-mos"><a href="#7-mos" class="headerlink" title="7.mos"></a>7.mos</h2><ol>
-<li>mos（Mean Opinion Socer）：人工评测分数的平均值么</li>
+<li>mos（Mean Opinion Socer）：人工评测分数的平均值</li>
 </ol>
-<h1 id="二、其他"><a href="#二、其他" class="headerlink" title="二、其他"></a>二、其他</h1><h2 id="1-名词解释"><a href="#1-名词解释" class="headerlink" title="1.名词解释"></a>1.名词解释</h2><ol>
+<h2 id="8-Harness"><a href="#8-Harness" class="headerlink" title="8.Harness"></a>8.Harness</h2><ol>
+<li>Harness 就是一套 Agent 的执行框架，按规则执行、反馈，并控制什么时候继续、暂停或结束</li>
+</ol>
+<p>一般会有这几种情况：</p>
+<table>
+<thead>
+<tr>
+<th>模型的输出</th>
+<th>Harness 怎么处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“我要调用一个工具”</td>
+<td>检查参数、权限，执行工具，再把结果交回模型</td>
+</tr>
+<tr>
+<td>“任务完成了，这是答案”</td>
+<td>直接结束；或者先做验收，不满足要求就反馈给模型继续</td>
+</tr>
+<tr>
+<td>输出格式不合法</td>
+<td>返回格式错误，要求模型重新输出</td>
+</tr>
+<tr>
+<td>“缺少必要信息”</td>
+<td>暂停任务，向用户提问，拿到回答后继续</td>
+</tr>
+</tbody></table>
+<h2 id="9-沙箱"><a href="#9-沙箱" class="headerlink" title="9.沙箱"></a>9.沙箱</h2><p>定义：<strong>给 AI 准备的一个受限制、与外部隔离的操作环境</strong>。</p>
+<p>大模型本身主要生成文本，但 AI Agent 可以执行代码、读写文件、访问网络。沙箱就是给这些操作划定边界，避免错误操作影响你的真实系统。</p>
+<p>比如，你让 AI「写一段 Python 并运行」：</p>
+<ul>
+<li><strong>没有沙箱</strong>：代码可能直接在你的电脑上运行，能访问哪些文件，取决于运行进程的权限。</li>
+<li><strong>有沙箱</strong>：代码在隔离环境中运行，通常只能访问指定文件夹，不能随意读取其他文件或修改系统。</li>
+</ul>
+<p>常见的限制包括：</p>
+<table>
+<thead>
+<tr>
+<th>限制对象</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>文件</td>
+<td>只能读写项目目录，不能读取私人文件</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>禁止联网，或者只允许访问指定网站</td>
+</tr>
+<tr>
+<td>资源</td>
+<td>限制 CPU、内存和运行时间，防止程序卡死</td>
+</tr>
+<tr>
+<td>系统操作</td>
+<td>禁止安装系统软件、操作宿主机进程等</td>
+</tr>
+</tbody></table>
+<p>实现方式可以是容器、虚拟机，也可以是操作系统提供的权限隔离机制。<strong>沙箱不一定是一台虚拟机，隔离强度也不都一样。</strong></p>
+<p>一句话：<strong>沙箱不是让 AI 不犯错，而是限制它犯错时能造成多大影响。</strong></p>
+<h2 id="10-workflow"><a href="#10-workflow" class="headerlink" title="10.workflow"></a>10.workflow</h2><ol>
+<li>定义：<strong>把一件事拆成步骤，提前规定执行顺序、分支条件，以及每一步的输入和输出</strong></li>
+<li>workflow与agent的选择：流程已知、稳定，分支可枚举，就用固定 workflow；路径未知，需边做边判断，考虑 agent</li>
+</ol>
+<h2 id="11-Harness"><a href="#11-Harness" class="headerlink" title="11.Harness"></a>11.Harness</h2><ol>
+<li><p>定义：运行与控制框架，原意有“挽具、固定装置”。在软件里通常指<strong>把某个组件接起来、驱动起来，并控制其运行的配套框架</strong>。</p>
+</li>
+<li><p>Agent harness 常提供：</p>
+</li>
+</ol>
+<ul>
+<li>把模型输出的工具调用接到真实工具；</li>
+<li>执行“模型思考 → 调工具 → 接收结果 → 继续”的循环；</li>
+<li>管理会话、上下文和状态；</li>
+<li>限制权限、提供沙箱、触发人工审批；</li>
+<li>记录日志，支持中断、恢复或评估。</li>
+</ul>
+<h1 id="二、token"><a href="#二、token" class="headerlink" title="二、token"></a>二、token</h1><h2 id="1-token是什么"><a href="#1-token是什么" class="headerlink" title="1. token是什么"></a>1. token是什么</h2><ol>
+<li>技术层面：token是大模型的最小理解单位<ol>
+<li>大模型运作的第一步：tokenization，大模型无法直接理解人类语言，需要把文本切成token后再开始推理</li>
+<li>token既不是字也不是词：以deepseek为例，1个英文字符≈0.3个token，1个中文字符≈0.6个token。不同大模型tokenization的机制不同，既影响模型能力，也带来不用的token消耗</li>
+</ol>
+</li>
+<li>经济层面：token是ai时代价值转化的基本计价单位<ol>
+<li>电力、算力等各种成本，最终都会转换为token统一计价</li>
+</ol>
+</li>
+</ol>
+<h2 id="2-token的计价方式"><a href="#2-token的计价方式" class="headerlink" title="2. token的计价方式"></a>2. token的计价方式</h2><ol>
+<li>大模型的输入和输出都基于token</li>
+<li>输入和输出分开计价<ol>
+<li>一次AI调用消耗的token &#x3D; 输入token + 输出token</li>
+<li>输入和输出分别按照各自价格计算费用，输出单价明显高于输入</li>
+</ol>
+</li>
+</ol>
+<h2 id="3-进一步认识输入token"><a href="#3-进一步认识输入token" class="headerlink" title="3. 进一步认识输入token"></a>3. 进一步认识输入token</h2><ol>
+<li>输入token ≠ 你发给ai的内容，用户看到的是自己输入的问题，模型实际收到的是一整段上下文（contexr）</li>
+</ol>
+<div style="text-align:center">
+    <img src="/img/ai_pic/2.png" srcset="/img/loading.gif" lazyload alt="图片描述" style="zoom:40%">
+</div>
+
+<ol start="2">
+<li>上下文窗口（context window）：模型单次推理时能够处理的最大token序列长度（输入+输出）</li>
+<li>多轮token：当与模型开展多轮对话时，每次对话模型都需要重读前面的历史，在历史记录后面拼接上最新的输入，再一起提交给模型。模型对话轮次越多，下一轮对话的token消耗涨得越快（对上下文窗口的挤占就越严重）</li>
+</ol>
+<h2 id="4-token使用技巧"><a href="#4-token使用技巧" class="headerlink" title="4.token使用技巧"></a>4.token使用技巧</h2><p>整体框架：高效沟通、培养默契、保持整洁、选对模型、转变思路、系统机制</p>
+<h3 id="4-1-高效沟通"><a href="#4-1-高效沟通" class="headerlink" title="4.1 高效沟通"></a>4.1 高效沟通</h3><ol>
+<li>直奔主题，不需要寒暄</li>
+<li>结构化表达，关键信息说到位<ol>
+<li>角色：你是谁（“你现在是资深数据分析师&#x2F;法务专家…”）</li>
+<li>背景：这件事是什么场景（“给谁用、在什么时候用、有没有历史信息”）</li>
+<li>目标：要做成什么样（“交付物形式、字数、结构、验收标准”）</li>
+<li>约束：那些不能碰（“风格、禁忌、必须保留的部分”）</li>
+</ol>
+</li>
+<li>说不清楚时，先和AI讨论<ol>
+<li>补充关键信息（“我现在想做这件事，你先评估一下：还缺那些关键信息”）</li>
+<li>提出质疑（“从批判角度看，我刚才这个思路可能有什么问题”）</li>
+<li>制定多个方案（“对于这个目标，给我2-3个方案，我来选一个继续”）</li>
+</ol>
+</li>
+<li>复杂任务先计划，再执行</li>
+</ol>
+<h3 id="4-2培养默契"><a href="#4-2培养默契" class="headerlink" title="4.2培养默契"></a>4.2培养默契</h3><ol>
+<li><p>可复用的经验，沉淀为memory和skill</p>
+<figure class="highlight 1c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs 1c">Agent skill<br><span class="hljs-string">|--- skill.md  核心指令书</span><br><span class="hljs-string">|--- scripts/  可执行脚本</span><br><span class="hljs-string">|--- references/  参考文档</span><br><span class="hljs-string">|--- assets/  模板资源 </span><br></code></pre></td></tr></table></figure>
+</li>
+<li><p>定期检查清理Memery和Skill</p>
+</li>
+</ol>
+<h3 id="4-3保持整洁"><a href="#4-3保持整洁" class="headerlink" title="4.3保持整洁"></a>4.3保持整洁</h3><ol>
+<li>只给AI投喂任务相关的内容</li>
+<li>同一份文件不用反复上传</li>
+<li>一事一对话，不要混着聊</li>
+<li>定期管理定时任务</li>
+</ol>
+<h3 id="4-4系统机制"><a href="#4-4系统机制" class="headerlink" title="4.4系统机制"></a>4.4系统机制</h3><ol>
+<li>缓存命中：多轮对话中，重复的部分将以缓存的形式存储，有效降低token带来的成本消耗</li>
+<li>主动压缩：当上下文积累到模型最大上限（上下文窗口）的90%以上时，自动触发压缩，之前的对话历史被整理成摘要，只保留关键信息</li>
+</ol>
+<h1 id="三、其他"><a href="#三、其他" class="headerlink" title="三、其他"></a>三、其他</h1><h2 id="1-名词解释"><a href="#1-名词解释" class="headerlink" title="1.名词解释"></a>1.名词解释</h2><ol>
 <li>COT：思维链。展示推理步骤，提升可解释性</li>
 <li>模型蒸馏：大模型通过知识迁移，将其能力传授给更轻量的小模型</li>
 <li>强化学习<ol>
@@ -423,12 +567,12 @@
 <p>3.工程关注：输入预处理、推理成本、结果校验</p>
 <h2 id="3-记忆机制和多轮对话能力"><a href="#3-记忆机制和多轮对话能力" class="headerlink" title="3.记忆机制和多轮对话能力"></a>3.记忆机制和多轮对话能力</h2><p>1.短期：上下文窗口</p>
 <p>2.长期：文本摘要、向量数据库、结构化用户画像</p>
-<h1 id="三、agent-skill"><a href="#三、agent-skill" class="headerlink" title="三、agent skill"></a>三、agent skill</h1><h2 id="1-核心结构"><a href="#1-核心结构" class="headerlink" title="1. 核心结构"></a>1. 核心结构</h2><ol>
+<h1 id="四、agent-skill"><a href="#四、agent-skill" class="headerlink" title="四、agent skill"></a>四、agent skill</h1><h2 id="1-核心结构"><a href="#1-核心结构" class="headerlink" title="1. 核心结构"></a>1. 核心结构</h2><ol>
 <li><code>skill.json</code> → 技能信息（工具说明、参数约束、执行逻辑）</li>
 <li><code>index.js</code> → 核心逻辑</li>
 <li><code>README.md</code> → 说明（可选）</li>
 </ol>
-<h1 id="四、Agent"><a href="#四、Agent" class="headerlink" title="四、Agent"></a>四、Agent</h1><h2 id="1-交互执行模式-Superpowers"><a href="#1-交互执行模式-Superpowers" class="headerlink" title="1.交互执行模式 Superpowers"></a>1.交互执行模式 Superpowers</h2><p>1.介绍</p>
+<h1 id="五、Agent"><a href="#五、Agent" class="headerlink" title="五、Agent"></a>五、Agent</h1><h2 id="1-交互执行模式-Superpowers"><a href="#1-交互执行模式-Superpowers" class="headerlink" title="1.交互执行模式 Superpowers"></a>1.交互执行模式 Superpowers</h2><p>1.介绍</p>
 <p>Superpowers 本质上是一套<strong>提示词工程规范</strong>，有非常严格的硬门槛（HARD-GATE）——比如字面上禁止跳过某个步骤</p>
 <table>
 <thead>
@@ -597,6 +741,12 @@
                 <div class="post-prevnext my-3">
                   <article class="post-prev col-6">
                     
+                    
+                      <a href="/2026/11/25/%E8%B5%84%E6%8D%9F%E9%98%B2%E6%8A%A4%E5%8F%8AAI%E7%89%A9%E6%96%99%E5%B7%A1%E6%A3%80/" title="资损防护及AI物料巡检">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">资损防护及AI物料巡检</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
                     
                   </article>
                   <article class="post-next col-6">

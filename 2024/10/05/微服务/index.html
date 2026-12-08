@@ -25,7 +25,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/micro_services_pic/1.png">
 <meta property="article:published_time" content="2024-10-05T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-04-03T08:02:52.291Z">
+<meta property="article:modified_time" content="2026-11-23T08:32:24.688Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Web开发">
 <meta property="article:tag" content="后端">
@@ -226,7 +226,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          1.6k 字
+          1.9k 字
         
       </span>
     
@@ -237,7 +237,7 @@
         
         
         
-          14 分钟
+          17 分钟
         
       </span>
     
@@ -472,6 +472,44 @@
 <li>对压测的影响：数据库 IO 打满，QPS 上不去</li>
 <li>解决办法：大事务拆小，避免频繁更新同一行</li>
 </ol>
+<h1 id="四、配置中间件稳定性"><a href="#四、配置中间件稳定性" class="headerlink" title="四、配置中间件稳定性"></a>四、配置中间件稳定性</h1><ol>
+<li><p>治理价值</p>
+</li>
+<li><p>推动产研运进行配置放量、推全、下线，降低服务同时间内包含过多放量配置引起的交叉问题</p>
+</li>
+<li><p>减少无用配置导致的配置噪音，释放KConf配置配额，减少稳定性风险</p>
+</li>
+<li><p>初步建立降级配置定期演练机制，降低应急配置执行时风险</p>
+</li>
+<li><p>治理策略</p>
+</li>
+</ol>
+<p>建立【配置生命周期】规范，根据服务依赖情况、降级能力、配置放量情况建立合理的配置下线、放量周期</p>
+<table>
+<thead>
+<tr>
+<th>配置类型</th>
+<th>存量</th>
+<th>增量</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无依赖配置</td>
+<td>• 存量12722个，治理风险低 • 历史无依赖1个月的开关需要进行下线评估，以专项治理进行下线</td>
+<td>• 以月度为周期，持续巡检超过1个月无服务依赖的配置</td>
+</tr>
+<tr>
+<td>放量配置</td>
+<td>• 存量3967个，治理风险中等 • 3个月内无变更&amp;未推全进行推动放量、缩量动作 • 已推全超过3个月的配置进行配置下线</td>
+<td>• 以月度为周期，持续巡检超过3个月无变更的放量配置</td>
+</tr>
+</tbody></table>
+<ol start="3">
+<li>实现流程</li>
+</ol>
+<div style="text-align:center;gap:5px">
+    <img src="/img/micro_services_pic/9.png" srcset="/img/loading.gif" lazyload alt="图片描述" style="zoom:50%;">
+</div>
 
                 
               </div>

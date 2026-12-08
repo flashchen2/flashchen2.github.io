@@ -25,7 +25,7 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="http://example.com/img/mysql_base_pic/1.jpg">
 <meta property="article:published_time" content="2023-12-05T12:00:00.000Z">
-<meta property="article:modified_time" content="2026-05-16T06:56:58.829Z">
+<meta property="article:modified_time" content="2026-12-02T09:33:44.335Z">
 <meta property="article:author" content="John Doe">
 <meta property="article:tag" content="Web开发">
 <meta property="article:tag" content="后端">
@@ -228,7 +228,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          4.9k 字
+          5.4k 字
         
       </span>
     
@@ -239,7 +239,7 @@
         
         
         
-          41 分钟
+          45 分钟
         
       </span>
     
@@ -1023,7 +1023,7 @@
 <li><p><mark>查询数据</mark></p>
 <figure class="highlight axapta"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs axapta"><span class="hljs-keyword">select</span> * <span class="hljs-keyword">from</span> 表的名称;<br><span class="hljs-keyword">select</span> 列名称 <span class="hljs-keyword">from</span> 表的名称;<br><span class="hljs-keyword">select</span> 列名称 <span class="hljs-keyword">from</span> 表的名称 <span class="hljs-keyword">where</span> 条件;<br></code></pre></td></tr></table></figure></li>
 </ol>
-<h1 id="三、Navicat"><a href="#三、Navicat" class="headerlink" title="三、Navicat"></a>三、Navicat</h1><h2 id="1-介绍"><a href="#1-介绍" class="headerlink" title="1. 介绍"></a>1. 介绍</h2><ol>
+<h1 id="三、图形化工具-Navicat"><a href="#三、图形化工具-Navicat" class="headerlink" title="三、图形化工具 Navicat"></a>三、图形化工具 Navicat</h1><h2 id="1-介绍"><a href="#1-介绍" class="headerlink" title="1. 介绍"></a>1. 介绍</h2><ol>
 <li><p>简介：Navicat是一款数据库管理工具，能够同时连接多种主流数据库，用户可以方便地管理和同步多个数据库的内容</p>
 </li>
 <li><p>连接数据后，会自动生成4个数据库</p>
@@ -1071,8 +1071,46 @@
 </div>
 
 
-<h1 id="四、sql慢查"><a href="#四、sql慢查" class="headerlink" title="四、sql慢查"></a>四、sql慢查</h1><p>一般慢查发生时，尝伴随耗时高、主从延迟高的告警</p>
-<h2 id="1-常规优化手段"><a href="#1-常规优化手段" class="headerlink" title="1.常规优化手段"></a>1.常规优化手段</h2><h3 id="1-优化sql"><a href="#1-优化sql" class="headerlink" title="1.优化sql"></a>1.优化sql</h3><h4 id="1-明确查询列"><a href="#1-明确查询列" class="headerlink" title="1.明确查询列"></a>1.明确查询列</h4><p>避免使用<code>select *</code>作为查询的列表字段，需要那些字段必须明确写明</p>
+<h1 id="四、索引"><a href="#四、索引" class="headerlink" title="四、索引"></a>四、索引</h1><ol>
+<li><p>索引是数据库为某些列额外维护的一份有序结构，用于快速定位数据行。没有索引时，数据库需要逐行扫描整张表（全表扫描）；有索引时，可以直接定位到目标数据。</p>
+</li>
+<li><p>常用索引类型：</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主键索引</td>
+<td>表的唯一标识，一张表只能有一个，不允许为空</td>
+</tr>
+<tr>
+<td>唯一索引</td>
+<td>保证该列的值在表内不重复，可用于实现唯一性约束</td>
+</tr>
+<tr>
+<td>普通索引</td>
+<td>仅用于加速查询，不做唯一性约束</td>
+</tr>
+<tr>
+<td>联合索引</td>
+<td>多个列组合成一个索引，遵循最左前缀匹配</td>
+</tr>
+</tbody></table>
+<p><strong>最左前缀匹配：</strong> 联合索引 (a, b, c) 只有在查询条件包含 a 时才可能生效。只查 b 或只查 c 用不上该索引。</p>
+<ol start="3">
+<li>索引失效的常见写法：</li>
+</ol>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs mysql">-- 索引列参与函数运算<br>SELECT * FROM staff_info WHERE DATE(create_time) = &#x27;2026-09-15&#x27;;<br><br>-- 前置模糊匹配，无法利用有序性<br>SELECT * FROM staff_info WHERE name LIKE &#x27;%张%&#x27;;<br><br>-- 联合索引 (dept_id, name)，条件未包含最左列 dept_id<br>SELECT * FROM staff_info WHERE name = &#x27;张三&#x27;;<br></code></pre></td></tr></table></figure>
+
+
+
+<h1 id="五、慢查寻"><a href="#五、慢查寻" class="headerlink" title="五、慢查寻"></a>五、慢查寻</h1><p>执行耗时超过阈值的 SQL 称为慢查询。常见成因：未走索引的全表扫描、返回行数过多、深翻页、单次查询关联表过多</p>
+<h2 id="5-1-常规优化手段"><a href="#5-1-常规优化手段" class="headerlink" title="5.1 常规优化手段"></a>5.1 常规优化手段</h2><h3 id="1-优化sql"><a href="#1-优化sql" class="headerlink" title="1.优化sql"></a>1.优化sql</h3><h4 id="1-明确查询列"><a href="#1-明确查询列" class="headerlink" title="1.明确查询列"></a>1.明确查询列</h4><p>避免使用<code>select *</code>作为查询的列表字段，需要那些字段必须明确写明</p>
 <h4 id="2-小表join驱动大表"><a href="#2-小表join驱动大表" class="headerlink" title="2.小表join驱动大表"></a>2.小表join驱动大表</h4><p>用数据量较小、索引比较完备的小表，使用其索引和条件，对大表进行数据筛选。从而减少数据计算量，提高查询效率</p>
 <p>如：student表有30条数据，score表有80w条数据</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">select * from student left join scores on student.id = scores.student_id<br></code></pre></td></tr></table></figure>
@@ -1117,19 +1155,19 @@
 </ol>
 </li>
 </ol>
-<h3 id="4-增加中间件"><a href="#4-增加中间件" class="headerlink" title="4.增加中间件"></a>4.增加中间件</h3><h4 id="1-redis缓存"><a href="#1-redis缓存" class="headerlink" title="1.redis缓存"></a>1.redis缓存</h4><h4 id="2-es代替复杂查找逻辑"><a href="#2-es代替复杂查找逻辑" class="headerlink" title="2.es代替复杂查找逻辑"></a>2.es代替复杂查找逻辑</h4><h2 id="2-深翻页问题"><a href="#2-深翻页问题" class="headerlink" title="2.深翻页问题"></a>2.深翻页问题</h2><h3 id="1-介绍-1"><a href="#1-介绍-1" class="headerlink" title="1.介绍"></a>1.介绍</h3><ol>
+<h3 id="4-增加中间件"><a href="#4-增加中间件" class="headerlink" title="4.增加中间件"></a>4.增加中间件</h3><p>1.redis缓存</p>
+<p>2.es代替复杂查找逻辑</p>
+<h2 id="5-2-深分页问题"><a href="#5-2-深分页问题" class="headerlink" title="5.2 深分页问题"></a>5.2 深分页问题</h2><h3 id="1-介绍-1"><a href="#1-介绍-1" class="headerlink" title="1.介绍"></a>1.介绍</h3><ol>
 <li><p>在分页查询中，访问「页码非常靠后」的数据（比如第 1000 页）</p>
 </li>
 <li><p>浅分页：查询第 1 页数据（pageNum&#x3D;1，pageSize&#x3D;10）</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">SELECT * FROM user ORDER BY id LIMIT 0, 10;<br></code></pre></td></tr></table></figure>
-
-
 </li>
-<li><p>深分页：查询第 1000 页数据（pageNum&#x3D;1000，pageSize&#x3D;10），本质是要获取「第 9991~10000 条」数据。</p>
+<li><p>深分页：查询第 1000 页数据（pageNum&#x3D;1000，pageSize&#x3D;10），本质是要获取「第 9991~10000 条」数据</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs mysql">SELECT * FROM user ORDER BY id LIMIT 9990, 10;<br></code></pre></td></tr></table></figure></li>
 </ol>
 <h3 id="2-核心问题"><a href="#2-核心问题" class="headerlink" title="2.核心问题"></a>2.核心问题</h3><p>传统分页用 LIMIT offset, size 实现，但 offset 越大，性能越差，原因是：<br>MySQL 执行 LIMIT 9990, 10 时，会先扫描出前 9990 条数据并丢弃，只返回最后 10 条</p>
-<h3 id="3-解决方案"><a href="#3-解决方案" class="headerlink" title="3.解决方案"></a>3.解决方案</h3><p>1.基于「游标 &#x2F; 上一页最后一条数据」分页</p>
+<h3 id="3-解决方案"><a href="#3-解决方案" class="headerlink" title="3.解决方案"></a>3.解决方案</h3><p>1.方法1：基于「游标 &#x2F; 上一页最后一条数据」分页</p>
 <ul>
 <li>核心思路：放弃「页码」，改用「上一页最后一条数据的唯一标识（如 ID）」作为查询条件，避免 offset 扫描无效数据。</li>
 </ul>
@@ -1153,16 +1191,24 @@
 </ul>
 </li>
 </ul>
-<p>2.产品层面禁止访问过深的页码</p>
+<p>2.方法2：产品层面禁止访问过深的页码</p>
 <ul>
 <li>只允许查询前 x 页，</li>
 <li>强制用户通过筛选条件（如时间、分类）缩小数据范围，再分页</li>
 </ul>
-<p>3.缓存 &#x2F; 预计算（高并发场景）</p>
+<p>3.方法3：缓存 &#x2F; 预计算（高并发场景）</p>
 <ul>
 <li>对热门数据（如前 100 页）做缓存（Redis），深分页数据预计算后存入缓存，避免直接查数据库</li>
 </ul>
-<h1 id="五、主从延时"><a href="#五、主从延时" class="headerlink" title="五、主从延时"></a>五、主从延时</h1><p>主从延时本质上是从库复制、执行主库 binlog 的速度跟不上主库产生 binlog 的速度，背后涉及主库、网络、从库等多方面因素</p>
+<h2 id="5-3-N-1查询"><a href="#5-3-N-1查询" class="headerlink" title="5.3 N+1查询"></a>5.3 N+1查询</h2><ol>
+<li>先用一次查询取出列表，再在循环中对每条记录单独查询关联数据。列表有 N 条记录时会产生 N+1 次数据库查询。该问题在测试环境数据量小时不易察觉，上线后随列表长度放大。</li>
+</ol>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-comment">// N+1: 1 次列表查询 + N 次循环内查询</span><br>List&lt;StaffInfo&gt; list = staffDao.queryList(query);<br><span class="hljs-keyword">for</span> (StaffInfo staff : list) &#123;<br>    <span class="hljs-type">DeptInfo</span> <span class="hljs-variable">dept</span> <span class="hljs-operator">=</span> deptDao.queryById(staff.getDeptId());<br>    staff.setDeptName(dept.getName());<br>&#125;<br><br><span class="hljs-comment">// 批量查询后在内存中关联</span><br>List&lt;StaffInfo&gt; list = staffDao.queryList(query);<br>List&lt;Long&gt; deptIds = list.stream()<br>        .map(StaffInfo::getDeptId).distinct().collect(toList());<br>Map&lt;Long, DeptInfo&gt; deptMap = deptDao.queryByIds(deptIds).stream()<br>        .collect(toMap(DeptInfo::getId, Function.identity()));<br>list.forEach(s -&gt; s.setDeptName(deptMap.get(s.getDeptId()).getName()));<br></code></pre></td></tr></table></figure>
+
+<ol start="2">
+<li>解决方法：批量查询数据库或 RPC 调用后，将获得的数据在内存中进行处理</li>
+</ol>
+<h1 id="六、主从延时"><a href="#六、主从延时" class="headerlink" title="六、主从延时"></a>六、主从延时</h1><p>主从延时本质上是从库复制、执行主库 binlog 的速度跟不上主库产生 binlog 的速度，背后涉及主库、网络、从库等多方面因素</p>
 <ol>
 <li>主库层面的原因</li>
 </ol>
@@ -1175,7 +1221,13 @@
 <li>从库层面的核心原因</li>
 </ol>
 <p>从库硬件性能不足：从库的 CPU、内存、磁盘 IO（比如用机械硬盘代替 SSD）配置远低于主库，执行 SQL 的速度慢。比如主库是 16 核 32G+SSD，从库是 4 核 8G+HDD，即使没有并发问题，单条 SQL 执行也会慢。<br>从库自身负载过高：很多场景下会把从库同时作为查询库，大量业务查询占用从库的 CPU、IO 资源，导致 SQL 线程执行复制的资源被抢占，复制速度下降。<br>从库锁冲突：从库执行复制的 SQL 时，遇到表锁、行锁（比如从库有慢查询占用锁），会阻塞复制进程，产生延时</p>
-<h1 id="七、做道题"><a href="#七、做道题" class="headerlink" title="七、做道题"></a>七、做道题</h1><h2 id="1-上升的温度"><a href="#1-上升的温度" class="headerlink" title="1.上升的温度"></a>1.上升的温度</h2><blockquote>
+<h1 id="七、事务"><a href="#七、事务" class="headerlink" title="七、事务"></a>七、事务</h1><ol>
+<li><p>介绍：<strong>事务（Transaction）</strong>，通常指把一组数据库操作当成一个整体：<strong>要么全部成功，要么全部撤销，不能只完成一半</strong></p>
+</li>
+<li><p>示例：使用<code>@Transactional</code>这个注解。<mark>如果第二步抛出需要回滚的异常，第一步的扣款也会被撤销</mark></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs java"><span class="hljs-meta">@Service</span><br><span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">TransferService</span> &#123;<br><br>    <span class="hljs-meta">@Transactional</span><br>    <span class="hljs-keyword">public</span> <span class="hljs-keyword">void</span> <span class="hljs-title function_">transfer</span><span class="hljs-params">(Long fromId, Long toId, BigDecimal amount)</span> &#123;<br>        accountDao.decreaseBalance(fromId, amount); <span class="hljs-comment">// A 的余额减去 100 元</span><br>        accountDao.increaseBalance(toId, amount);   <span class="hljs-comment">// B 的余额增加 100 元</span><br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure></li>
+</ol>
+<h1 id="八、做道题"><a href="#八、做道题" class="headerlink" title="八、做道题"></a>八、做道题</h1><h2 id="1-上升的温度"><a href="#1-上升的温度" class="headerlink" title="1.上升的温度"></a>1.上升的温度</h2><blockquote>
 <p>[!NOTE]</p>
 <p>date 时间类型数据，作差计算</p>
 <p><code>datediff(a.recordDate,b.recordDate)=1</code></p>
